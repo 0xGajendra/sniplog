@@ -1,5 +1,6 @@
 import { LayoutDashboard, AlertCircle, Settings, MessageSquare, LogOut, User } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import {
   Sidebar,
   SidebarContent,
@@ -43,17 +44,17 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r-2 border-foreground">
-      <SidebarHeader className="border-b-2 border-foreground p-4 bg-background">
+    <Sidebar collapsible="icon" className="border-r border-border bg-background transition-colors duration-200">
+      <SidebarHeader className="border-b border-border p-6 bg-background">
         {!collapsed && <ProjectSwitcher />}
       </SidebarHeader>
       <SidebarContent className="bg-background">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-4 py-2">
+          <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground px-6 py-4">
             {!collapsed && "Systems Console"}
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu className="px-2">
+            <SidebarMenu className="px-3 gap-1">
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
@@ -62,14 +63,14 @@ export function AppSidebar() {
                       end
                       className={({ isActive }) =>
                         cn(
-                          "flex items-center gap-3 px-3 py-2 text-sm font-bold uppercase tracking-tight transition-all",
+                          "flex items-center gap-3 px-4 py-2.5 text-sm font-bold rounded-xl transition-all duration-300",
                           isActive
-                            ? "bg-foreground text-background"
-                            : "hover:bg-muted"
+                            ? "bg-primary/10 text-primary shadow-sm shadow-primary/5"
+                            : "text-muted-foreground hover:bg-accent hover:text-foreground"
                         )
                       }
                     >
-                      <item.icon className="h-4 w-4" />
+                      <item.icon className={cn("h-4 w-4", collapsed ? "mx-auto" : "")} />
                       {!collapsed && <span>{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
@@ -81,33 +82,33 @@ export function AppSidebar() {
       </SidebarContent>
       
       {/* User Footer */}
-      <SidebarFooter className="border-t-2 border-foreground p-3 bg-card">
+      <SidebarFooter className="border-t border-border p-4 bg-background">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-3 w-full p-2 border-2 border-transparent hover:border-foreground transition-all group">
-              <Avatar className="h-8 w-8 rounded-none border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <AvatarImage src={user?.avatar} alt={user?.name} />
-                <AvatarFallback className="bg-foreground text-background rounded-none font-bold text-xs uppercase">
+            <button className="flex items-center gap-3 w-full p-2 rounded-2xl hover:bg-accent transition-all group border border-transparent hover:border-border">
+              <Avatar className="h-9 w-9 border border-border shadow-sm">
+                <AvatarImage src={user?.avatar} alt={user?.name} className="object-cover" />
+                <AvatarFallback className="bg-primary/10 text-primary font-bold text-xs uppercase">
                   {getInitials(user?.name)}
                 </AvatarFallback>
               </Avatar>
               {!collapsed && (
                 <div className="flex-1 text-left overflow-hidden">
-                  <p className="text-xs font-black text-foreground truncate uppercase tracking-tighter">{user?.name || "Access Denied"}</p>
-                  <p className="text-[10px] font-medium text-muted-foreground truncate uppercase">{user?.email}</p>
+                  <p className="text-sm font-bold text-foreground truncate tracking-tight">{user?.name || "Guest"}</p>
+                  <p className="text-[10px] font-medium text-muted-foreground truncate uppercase tracking-wider">{user?.email}</p>
                 </div>
               )}
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 border-2 border-foreground rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            <DropdownMenuLabel className="font-black uppercase tracking-widest text-[10px]">Security Context</DropdownMenuLabel>
-            <DropdownMenuSeparator className="bg-foreground h-[2px]" />
-            <DropdownMenuItem className="gap-2 font-bold text-xs uppercase rounded-none">
+          <DropdownMenuContent align="end" className="w-64 border border-border rounded-2xl shadow-xl shadow-foreground/5 p-2 bg-card">
+            <DropdownMenuLabel className="font-bold text-[10px] uppercase tracking-widest text-muted-foreground px-3 py-2">Security Context</DropdownMenuLabel>
+            <DropdownMenuSeparator className="bg-border my-1" />
+            <DropdownMenuItem className="gap-3 font-bold text-sm text-foreground rounded-xl px-3 py-2.5 hover:bg-accent focus:bg-accent transition-colors">
               <User className="h-4 w-4" />
-              <span>{user?.email}</span>
+              <span className="truncate">{user?.email}</span>
             </DropdownMenuItem>
-            <DropdownMenuSeparator className="bg-foreground h-[2px]" />
-            <DropdownMenuItem onClick={logout} className="gap-2 text-destructive font-black text-xs uppercase rounded-none hover:bg-destructive hover:text-destructive-foreground">
+            <DropdownMenuSeparator className="bg-border my-1" />
+            <DropdownMenuItem onClick={logout} className="gap-3 text-red-500 font-bold text-sm rounded-xl px-3 py-2.5 hover:bg-red-500/10 focus:bg-red-500/10 transition-colors cursor-pointer">
               <LogOut className="h-4 w-4" />
               <span>Terminate Session</span>
             </DropdownMenuItem>

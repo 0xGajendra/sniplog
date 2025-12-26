@@ -3,17 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { 
-  Zap, 
-  Shield, 
-  Users, 
-  ArrowRight, 
-  CheckCircle2,
-  Terminal
-} from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
+import { Zap, Shield, Users, ArrowRight, CheckCircle2, Terminal, Sun, Moon } from "lucide-react";
 
 const Index = () => {
   const { isAuthenticated, loading } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   // If already logged in, send directly to dashboard
   if (!loading && isAuthenticated) {
@@ -21,111 +16,128 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <nav className="fixed top-0 w-full z-50 border-b bg-background/70 backdrop-blur-xl">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-foreground rounded flex items-center justify-center">
-              <Zap className="w-5 h-5 text-background fill-current" />
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+              <Zap className="w-4 h-4 text-primary-foreground fill-current" />
             </div>
             <span className="text-xl font-bold tracking-tight">SnipLog</span>
           </div>
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</a>
-            <a href="#integration" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Integration</a>
+          <div className="flex items-center gap-4 md:gap-8">
+            <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</a>
+              <a href="#integration" className="text-muted-foreground hover:text-foreground transition-colors">Integration</a>
+              <Link to="/login" className="text-muted-foreground hover:text-foreground transition-colors">Log in</Link>
+            </div>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={toggleTheme}
+              className="rounded-full w-9 h-9 border border-border"
+            >
+              {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </Button>
             <Link to="/login">
-              <Button variant="ghost" size="sm">Log in</Button>
-            </Link>
-            <Link to="/login">
-              <Button size="sm" className="rounded-full px-6">Get Started</Button>
+              <Button size="sm" className="rounded-full px-5 h-9 bg-primary text-primary-foreground hover:opacity-90 transition-all border-none shadow-none">
+                Start Free
+              </Button>
             </Link>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 overflow-hidden">
-        <div className="container mx-auto px-6 text-center">
-          <div className="flex flex-col items-center max-w-4xl mx-auto">
-            <Badge variant="outline" className="mb-8 py-1.5 px-4 text-xs font-semibold uppercase tracking-wider border-primary/20 bg-primary/5">
-              Now in Private Beta
+      <section className="pt-40 pb-24 overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col items-center max-w-4xl mx-auto text-center animate-in fade-in slide-in-from-bottom-8 duration-300">
+            <Badge variant="outline" className="mb-6 rounded-full px-4 py-1 border-border bg-card text-muted-foreground font-medium text-[12px] shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-primary mr-2 inline-block animate-pulse"></span>
+              Secure & Private Exception Tracking
             </Badge>
-            <h1 className="text-5xl md:text-8xl font-black tracking-tighter mb-8 leading-[1.1]">
-              DEBUGGING AT <br />
-              <span className="text-primary italic">WARP SPEED.</span>
+            <h1 className="text-5xl md:text-[84px] font-black tracking-[0.05em] mb-8 leading-[0.95] text-foreground uppercase">
+              Zero Crash <br />
+              <span className={theme === 'light' ? 'text-foreground' : 'text-primary'}>Blindness.</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-12 max-w-2xl leading-relaxed font-medium">
-              SnipLog captures every exception, stack trace, and user context. 
-              The ultimate crash monitoring tool for modern engineering teams.
+              The lightweight exception monitoring tool for teams who care about 
+              the details. Built with performance and privacy at its core.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 mb-24">
+            <div className="flex flex-col sm:flex-row gap-4 mb-20 animate-in fade-in slide-in-from-bottom-4 duration-400 delay-300 fill-mode-both">
               <Link to="/login">
-                <Button size="lg" className="h-14 px-10 text-lg rounded-full font-bold shadow-xl shadow-primary/10 hover:shadow-primary/20 transition-all active:scale-95">
-                  Get Started Free <ArrowRight className="ml-2 w-5 h-5" />
+                <Button size="lg" className="h-14 px-10 text-lg rounded-full font-bold bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-xl shadow-primary/10 border-none">
+                  Get Started <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="h-14 px-10 text-lg rounded-full border-2 font-bold hover:bg-secondary transition-all">
-                Read the Docs
+              <Button size="lg" variant="outline" className="h-14 px-10 text-lg rounded-full border-border font-bold hover:bg-accent transition-all shadow-sm">
+                Documentation
               </Button>
             </div>
 
-            {/* Mockup Preview - Solid Aesthetic */}
-            <div className="relative w-full max-w-5xl group">
-              <div className="absolute -inset-4 bg-foreground/5 rounded-[2.5rem] -rotate-1 scale-95 group-hover:rotate-0 transition-transform duration-700"></div>
-              <div className="relative bg-card border-[3px] border-foreground rounded-2xl overflow-hidden shadow-[20px_20px_0px_0px_rgba(0,0,0,0.1)]">
-                <img 
-                  src="/hero.png" 
-                  alt="SnipLog Dashboard Preview" 
-                  className="w-full h-auto brightness-95 group-hover:brightness-100 transition-all grayscale-[20%] group-hover:grayscale-0"
-                />
+            {/* Sleek Mockup Preview */}
+            <div className="relative w-full max-w-5xl group p-4 bg-accent/50 rounded-[2.5rem] border border-border shadow-inner transition-transform duration-300 hover:scale-[1.01]">
+              <div className="relative bg-card rounded-2xl overflow-hidden shadow-2xl border border-border/50">
+                <div className="w-full aspect-video bg-muted flex items-center justify-center">
+                   <div className="text-muted-foreground flex flex-col items-center gap-4">
+                      <Terminal className="w-12 h-12 opacity-20" />
+                      <p className="text-sm font-bold tracking-widest uppercase opacity-20">Preview Environment</p>
+                   </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section id="features" className="py-24 border-y bg-secondary/20">
+      {/* Modern Features Grid */}
+      <section id="features" className="py-24 bg-card border-y border-border">
         <div className="container mx-auto px-6">
-          <div className="mb-20">
-            <h2 className="text-4xl font-black tracking-tight mb-4">ENGINEERED FOR TEAMS.</h2>
-            <p className="text-lg text-muted-foreground max-w-md">The core features you need to maintain 99.9% uptime without the noise.</p>
+          <div className="text-center max-w-2xl mx-auto mb-20">
+            <h2 className="text-4xl font-black tracking-tight mb-4 text-foreground uppercase">Engineered Simplicity.</h2>
+            <p className="text-lg text-muted-foreground font-medium">Capture everything that matters, filter out everything that doesn't.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-10">
             <FeatureCard 
-              icon={<Zap className="w-6 h-6" />}
-              title="Real-time Tracking"
-              description="Instantly capture exceptions and crashes across your entire stack with sub-millisecond overhead."
+              icon={<Zap className="w-5 h-5" />}
+              title="Instant Catch"
+              description="Automated exception capturing with zero configuration required for Express and Node.js environments."
+              delay="delay-100"
             />
             <FeatureCard 
-              icon={<Shield className="w-6 h-6" />}
-              title="Secure by Default"
-              description="Enterprise-grade encryption. Your log data and source code are never compromised."
+              icon={<Shield className="w-5 h-5" />}
+              title="Secure Storage"
+              description="End-to-end encryption for your logs. Your source code and stack traces are for your eyes only."
+              delay="delay-200"
             />
             <FeatureCard 
-              icon={<Users className="w-6 h-6" />}
-              title="Collaboration"
-              description="Assign issues, leave comments, and sync resolution progress across your Discord or Slack."
+              icon={<Users className="w-5 h-5" />}
+              title="Team Sync"
+              description="Collaborate in real-time. Assign issues to devs and sync progress automatically to Slack or Discord."
+              delay="delay-300"
             />
           </div>
         </div>
       </section>
 
-      {/* Code Snippet - Solid Dark Aesthetic */}
-      <section id="integration" className="py-24">
+      {/* Minimal Integration Section */}
+      <section id="integration" className="py-32">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-20">
-            <div className="flex-1">
-              <h2 className="text-5xl font-black tracking-tight mb-8 leading-tight">DROP-IN <br />SIMPLICITY.</h2>
+          <div className="flex flex-col lg:flex-row items-center gap-24">
+            <div className="flex-1 animate-in fade-in slide-in-from-left-8 duration-400">
+              <div className="bg-primary/10 text-primary w-fit px-4 py-1 rounded-full text-sm font-bold mb-6">
+                Developer First
+              </div>
+              <h2 className="text-5xl font-black tracking-tight mb-8 leading-tight text-foreground uppercase">Integrate in <br />Seconds.</h2>
               <ul className="space-y-6">
                 {[
-                  "Automatic stack trace capturing",
-                  "Full request context & session data",
-                  "Custom metadata & breadcrumbs support"
+                  "Native support for Node.js, React, and Vue",
+                  "Rich context including request & user metadata",
+                  "Custom breadcrumbs and environment tags"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-4 text-lg font-semibold">
-                    <div className="w-6 h-6 rounded-full bg-foreground text-background flex items-center justify-center">
+                  <li key={i} className="flex items-center gap-4 text-lg font-medium text-foreground/80">
+                    <div className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-4 h-4" />
                     </div>
                     {item}
@@ -133,27 +145,25 @@ const Index = () => {
                 ))}
               </ul>
             </div>
-            <div className="flex-1 w-full max-w-xl">
-              <div className="bg-foreground text-background rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-4 opacity-10">
-                  <Terminal className="w-32 h-32" />
+            <div className="flex-1 w-full max-w-2xl animate-in fade-in slide-in-from-right-8 duration-400">
+              <div className="bg-[#111] text-gray-400 rounded-3xl p-10 shadow-3xl relative overflow-hidden ring-1 ring-white/10">
+                <div className="absolute top-0 right-0 p-8 opacity-[0.03]">
+                  <Terminal className="w-48 h-48" />
                 </div>
-                <div className="flex gap-2 mb-8">
-                  <div className="w-3 h-3 rounded-full bg-background/20" />
-                  <div className="w-3 h-3 rounded-full bg-background/20" />
-                  <div className="w-3 h-3 rounded-full bg-background/20" />
+                <div className="flex gap-1.5 mb-10">
+                  <div className="w-2.5 h-2.5 rounded-full bg-gray-800" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-gray-800" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-gray-800" />
                 </div>
-                <pre className="font-mono text-base leading-relaxed overflow-x-auto selection:bg-background selection:text-foreground">
-{`// 1. Install SDK
+                <pre className="font-mono text-sm md:text-md leading-[1.8] overflow-x-auto text-primary/90 selection:bg-primary selection:text-black">
+{`// 1. Install
 npm install @sniplog/node
 
-// 2. Initialize
+// 2. Setup
 const SnipLog = require('@sniplog/node');
-SnipLog.init({
-  projectKey: 'your_api_key'
-});
+SnipLog.init({ apiKey: '...' });
 
-// 3. Catch Everything
+// 3. Monitor
 app.use(SnipLog.errorHandler());`}
                 </pre>
               </div>
@@ -162,27 +172,29 @@ app.use(SnipLog.errorHandler());`}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-16 border-t bg-background">
+      {/* Sophisticated Footer */}
+      <footer className="py-20 bg-background border-t border-border">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
-            <div className="flex items-center gap-2">
-              <Zap className="w-6 h-6 fill-current" />
-              <span className="text-xl font-black tracking-tight">SnipLog</span>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-16">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                <Zap className="w-5 h-5 text-primary-foreground fill-current" />
+              </div>
+              <span className="text-2xl font-black tracking-tight text-foreground">SnipLog</span>
             </div>
-            <div className="flex items-center gap-10">
-              <a href="#" className="font-bold hover:underline decoration-2">GitHub</a>
-              <a href="#" className="font-bold hover:underline decoration-2">Twitter</a>
-              <a href="#" className="font-bold hover:underline decoration-2">Discord</a>
+            <div className="flex items-center gap-10 text-sm font-bold text-muted-foreground uppercase tracking-widest">
+              <a href="#" className="hover:text-foreground transition-colors">GitHub</a>
+              <a href="#" className="hover:text-foreground transition-colors">Twitter</a>
+              <a href="#" className="hover:text-primary transition-colors">Discord</a>
             </div>
           </div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-muted">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border">
             <p className="text-sm font-medium text-muted-foreground">
-              © 2025 SnipLog Inc. Built for engineers.
+              © 2025 SnipLog Inc. Precision engineering for the web.
             </p>
-            <div className="flex items-center gap-8 text-sm font-medium text-muted-foreground">
-              <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
+            <div className="flex items-center gap-8 text-xs font-bold text-muted-foreground uppercase tracking-widest">
+              <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
+              <a href="#" className="hover:text-foreground transition-colors">Terms</a>
             </div>
           </div>
         </div>
@@ -191,14 +203,14 @@ app.use(SnipLog.errorHandler());`}
   );
 };
 
-const FeatureCard = ({ icon, title, description }) => (
-  <Card className="border-[3px] border-foreground shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 p-8 rounded-none bg-card">
+const FeatureCard = ({ icon, title, description, delay }) => (
+  <Card className={`border border-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-10 rounded-[2rem] bg-card group animate-in fade-in slide-in-from-bottom-4 ${delay} fill-mode-both`}>
     <CardContent className="p-0">
-      <div className="w-14 h-14 bg-foreground text-background flex items-center justify-center mb-8">
+      <div className="w-12 h-12 bg-muted rounded-2xl flex items-center justify-center mb-8 border border-border group-hover:bg-primary/10 group-hover:text-primary transition-colors duration-300 text-muted-foreground">
         {icon}
       </div>
-      <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">{title}</h3>
-      <p className="text-muted-foreground font-medium leading-relaxed">
+      <h3 className="text-xl font-black mb-4 uppercase tracking-tight text-foreground">{title}</h3>
+      <p className="text-muted-foreground font-medium leading-relaxed text-sm">
         {description}
       </p>
     </CardContent>

@@ -1,124 +1,85 @@
-import { useNavigate, useLocation } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AlertCircle, Bug, Zap, Shield } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Zap, ArrowRight } from 'lucide-react';
 
 export default function Login() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { loginWithGoogle, isAuthenticated, error, loading } = useAuth();
+  const { loginWithGoogle, isAuthenticated, loading } = useAuth();
 
-  // Redirect if already authenticated
   useEffect(() => {
-    if (isAuthenticated) {
-      const from = location.state?.from?.pathname || '/dashboard';
-      navigate(from, { replace: true });
+    if (!loading && isAuthenticated) {
+      navigate('/dashboard');
     }
-  }, [isAuthenticated, navigate, location]);
-
-  const handleGoogleSuccess = async (credentialResponse) => {
-    try {
-      await loginWithGoogle(credentialResponse.credential);
-    } catch (err) {
-      console.error('Login failed:', err);
-    }
-  };
-
-  const handleGoogleError = () => {
-    console.error('Google login failed');
-  };
+  }, [isAuthenticated, loading, navigate]);
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-          <p className="font-black uppercase tracking-widest text-[10px]">Verifying Protocol...</p>
+          <p className="text-sm font-medium text-muted-foreground animate-pulse uppercase tracking-widest text-center">Verifying Protocol Integrity...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6">
-      <div className="w-full max-w-[440px] space-y-8">
-        {/* Branding */}
-        <div className="flex flex-col items-center text-center space-y-4">
-          <div className="w-16 h-16 bg-foreground rounded-2xl flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
-            <Bug className="w-8 h-8 text-background" />
+    <div className="min-h-screen flex items-center justify-center bg-background p-6 transition-colors duration-200 overflow-hidden">
+      <div className="w-full max-w-[440px] space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-400">
+        <div className="flex flex-col items-center text-center">
+          <div className="w-20 h-20 bg-foreground rounded-[2rem] flex items-center justify-center mb-10 shadow-2xl shadow-primary/20 rotate-3 hover:rotate-0 transition-transform duration-200">
+            <Zap className="w-10 h-10 text-primary fill-current" />
           </div>
-          <div className="space-y-1">
-            <h1 className="text-4xl font-black tracking-tighter uppercase">SnipLog</h1>
-            <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">
-              Autonomous Crash Intelligence
+          <h1 className="text-5xl font-black tracking-tighter text-foreground mb-4">Welcome back.</h1>
+          <p className="text-muted-foreground font-medium text-lg">Access your systems console.</p>
+        </div>
+
+        <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[3rem] bg-card p-10">
+          <CardContent className="space-y-10 p-0">
+            <div className="space-y-6">
+              <Button 
+                onClick={loginWithGoogle}
+                className="w-full h-16 bg-foreground text-background hover:opacity-90 rounded-[1.5rem] flex items-center justify-center gap-4 transition-all duration-300 shadow-xl shadow-foreground/5 border-none group"
+              >
+                <div className="w-7 h-7 bg-background rounded-full flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform">
+                  <svg viewBox="0 0 24 24" className="w-full h-full">
+                    <path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.91 3.22-1.92 4.28-1.2 1.2-3.07 2.48-6.19 2.48-4.84 0-8.64-3.92-8.64-8.76s3.8-8.76 8.64-8.76c2.6 0 4.52.88 5.76 2.08l2.32-2.32c-1.84-1.72-4.48-3.08-8.08-3.08-6.84 0-12.48 5.64-12.48 12.48s5.64 12.48 12.48 12.48c3.68 0 6.64-1.2 8.92-3.52 2.32-2.32 3.12-5.56 3.12-8.2 0-.6 0-1.16-.12-1.68h-11.92z"/>
+                  </svg>
+                </div>
+                <span className="font-bold text-lg">Continue with Google</span>
+              </Button>
+
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-border"></span>
+                </div>
+                <div className="relative flex justify-center text-[10px] uppercase tracking-[0.3em] font-black text-muted-foreground/40">
+                  <span className="bg-card px-6">Secure Access Layer</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <Button variant="outline" className="h-14 border-border text-muted-foreground font-bold rounded-2xl hover:bg-muted hover:text-foreground transition-all">
+                  Enterprise SSO
+                </Button>
+              </div>
+            </div>
+
+            <p className="text-center text-[10px] text-muted-foreground/30 font-bold uppercase tracking-[0.2em] leading-relaxed">
+              Biometric & OAuth 2.0 Security Protocols Active <br />
+              Authorized Personnel Only
             </p>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        {/* Login Container */}
-        <div className="bg-card border-[3px] border-foreground p-8 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] dark:shadow-[12px_12px_0px_0px_rgba(255,255,255,0.1)]">
-          <div className="space-y-6">
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl font-black uppercase tracking-tight">Identity Verification</h2>
-              <p className="text-sm text-muted-foreground font-medium">
-                Sign in to access your engineering console
-              </p>
-            </div>
-
-            {error && (
-              <Alert variant="destructive" className="border-2 rounded-none">
-                <AlertCircle className="h-4 w-4" />
-                <AlertDescription className="font-bold uppercase text-[10px] tracking-wider">{error}</AlertDescription>
-              </Alert>
-            )}
-
-            <div className="flex justify-center pt-2">
-              <GoogleLogin
-                onSuccess={handleGoogleSuccess}
-                onError={handleGoogleError}
-                theme="filled_black"
-                size="large"
-                shape="rectangular"
-                width="340px"
-              />
-            </div>
-
-            <div className="relative py-4">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t-2 border-muted" />
-              </div>
-              <div className="relative flex justify-center text-[10px] uppercase font-black tracking-[0.2em]">
-                <span className="bg-card px-4 text-muted-foreground">
-                  Security Protocol
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col items-center p-4 border-2 border-muted gap-2 text-center">
-                <Zap className="h-5 w-5 text-foreground" />
-                <span className="text-[10px] font-bold uppercase tracking-wider">Instant Alerts</span>
-              </div>
-              <div className="flex flex-col items-center p-4 border-2 border-muted gap-2 text-center">
-                <Shield className="h-5 w-5 text-foreground" />
-                <span className="text-[10px] font-bold uppercase tracking-wider">ECC Encrypted</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="text-center space-y-4">
-          <p className="text-[10px] font-black uppercase tracking-[0.1em] text-muted-foreground">
-            © 2025 SnipLog Operations. Restricted Access.
-          </p>
-          <div className="flex justify-center gap-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-            <a href="#" className="hover:text-foreground underline decoration-2 underline-offset-4">Privacy</a>
-            <a href="#" className="hover:text-foreground underline decoration-2 underline-offset-4">Terms</a>
-          </div>
+        <div className="flex justify-center">
+          <Link to="/" className="text-xs font-bold text-muted-foreground/60 hover:text-foreground uppercase tracking-widest transition-colors flex items-center gap-3 group">
+            <ArrowRight className="w-4 h-4 rotate-180 group-hover:-translate-x-1 transition-transform" /> 
+            Back to Base
+          </Link>
         </div>
       </div>
     </div>

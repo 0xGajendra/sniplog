@@ -5,13 +5,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { MessageSquare, Slack, ExternalLink, Save, Loader2, Check } from "lucide-react";
+import { MessageSquare, Slack, ExternalLink, Save, Loader2, Check, Sun, Moon, Zap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useProject } from "@/hooks/use-project";
+import { useTheme } from "@/contexts/ThemeContext";
 import { Badge } from "@/components/ui/badge";
 import api from "@/lib/api";
 
 const Integrations = () => {
+  const { theme, toggleTheme } = useTheme();
   const { currentProject, refreshProjects } = useProject();
   const { toast } = useToast();
   
@@ -110,174 +112,163 @@ const Integrations = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-10">
-      <header className="border-b-2 border-foreground sticky top-0 bg-background/95 backdrop-blur z-10 p-4">
+    <div className="min-h-screen bg-background transition-colors duration-200">
+      <header className="border-b border-border sticky top-0 bg-background/80 backdrop-blur-xl z-10 p-4 px-8 animate-in fade-in duration-300">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <SidebarTrigger className="border-2 border-foreground rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted" />
-            <h1 className="text-xl font-black uppercase tracking-tighter">Integration Uplink</h1>
+          <div className="flex items-center gap-6">
+            <SidebarTrigger className="hover:bg-accent rounded-xl transition-colors" />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Integrations</h1>
           </div>
-          <Button 
-            size="sm" 
-            onClick={handleSave} 
-            disabled={saving}
-            className="rounded-none border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all font-black uppercase tracking-widest text-[10px]"
-          >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-            Commit Configuration
-          </Button>
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={toggleTheme}
+              className="rounded-full w-10 h-10 border border-border hover:bg-accent transition-all"
+            >
+              {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </Button>
+            <Button 
+              onClick={handleSave} 
+              disabled={saving}
+              className="rounded-xl px-6 h-11 bg-primary text-primary-foreground hover:opacity-90 transition-all font-bold shadow-xl shadow-primary/10 border-none group"
+            >
+              {saving ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="mr-2 h-4 w-4" />
+              )}
+              {saving ? "Saving..." : "Save Settings"}
+            </Button>
+          </div>
         </div>
       </header>
 
-      <div className="p-8 max-w-5xl mx-auto space-y-10">
-        <section>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-l-4 border-foreground pl-6">
-            <div>
-              <h2 className="text-2xl font-black uppercase tracking-tight">Signal Relay Protocols</h2>
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Configure real-time incident transmission to external nodes.</p>
-            </div>
-            <div className="flex items-center gap-4 bg-muted px-4 py-2 border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <Label htmlFor="notifications-toggle" className="text-[10px] font-black uppercase tracking-widest">Global Broadcast</Label>
-              <Switch 
-                id="notifications-toggle" 
-                checked={notificationsEnabled}
-                onCheckedChange={setNotificationsEnabled}
-                className="data-[state=checked]:bg-foreground"
-              />
-            </div>
+      <div className="p-8 space-y-12 max-w-[1600px] mx-auto overflow-hidden">
+        {/* Webhooks Section */}
+        <section className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300 delay-100 fill-mode-both">
+          <div className="flex items-center gap-4">
+            <div className="w-1.5 h-8 bg-primary rounded-full"></div>
+            <h2 className="text-2xl font-black tracking-tight text-foreground uppercase">Webhooks</h2>
           </div>
-
-          <div className="grid gap-8">
-            <Card className="rounded-none border-2 border-foreground bg-card overflow-hidden">
-              <CardHeader className="border-b-2 border-foreground bg-muted/50 p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-foreground p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.1)]">
-                      <MessageSquare className="h-6 w-6 text-background" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-sm font-black uppercase tracking-widest">Discord Relay</CardTitle>
-                      <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground">Standard Webhook Protocol</CardDescription>
-                    </div>
+          
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-card rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-200">
+              <CardHeader className="border-b border-border flex flex-row items-center gap-4 p-8">
+                <div className="w-12 h-12 bg-blue-100/50 rounded-2xl flex items-center justify-center">
+                  <MessageSquare className="h-6 w-6 text-blue-600" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg font-bold text-foreground">Discord</CardTitle>
+                    <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest border-primary/20 bg-primary/5 text-primary">Active</Badge>
                   </div>
-                  <Badge variant="outline" className="border-2 border-foreground font-black uppercase text-[10px]">Active</Badge>
+                  <CardDescription className="text-xs font-medium text-muted-foreground mt-1">Get error notifications in Discord</CardDescription>
                 </div>
               </CardHeader>
-              <CardContent className="pt-6">
-                <div className="space-y-4">
-                  <div className="grid gap-2">
-                    <Label htmlFor="discord-webhook">Webhook URL</Label>
-                    <div className="flex gap-2">
-                      <Input
-                        id="discord-webhook"
-                        placeholder="https://discord.com/api/webhooks/..."
-                        value={discordWebhook}
-                        onChange={(e) => setDiscordWebhook(e.target.value)}
-                        className="font-mono text-sm"
-                      />
-                      <Button variant="outline" size="icon" onClick={() => window.open('https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks', '_blank')}>
-                        <ExternalLink className="h-4 w-4" />
-                      </Button>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Paste your Discord Webhook URL here. You can create one in Channel Settings -&gt; Integrations.
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-              <CardFooter className="bg-muted/30 border-t border-border/50 py-3 px-6 flex justify-between gap-2">
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className="text-xs h-8"
-                  onClick={handleTestDiscord}
-                  disabled={!discordWebhook}
-                >
-                  Send Test Message
-                </Button>
-                {discordWebhook && discordWebhook.startsWith('http') && (
-                  <span className="flex items-center text-[10px] text-green-500 font-medium whitespace-nowrap">
-                    <Check className="h-3 w-3 mr-1" />
-                    Validated
-                  </span>
-                )}
-              </CardFooter>
-            </Card>
-
-            <Card className="border-border/50 opacity-70 grayscale">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-[#4A154B] p-2 rounded-lg">
-                      <Slack className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle>Slack</CardTitle>
-                      <CardDescription>Get notifications in your Slack workspace</CardDescription>
-                    </div>
-                  </div>
-                  <Badge variant="outline" className="text-xs bg-muted">Coming Soon</Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="grid gap-2">
-                    <Label htmlFor="slack-webhook" className="text-muted-foreground">Webhook URL</Label>
-                    <Input
-                      id="slack-webhook"
-                      placeholder="https://hooks.slack.com/services/..."
-                      disabled
-                      className="bg-muted/50"
+              <CardContent className="p-8 space-y-6">
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Webhook URL</Label>
+                  <div className="flex gap-3">
+                    <Input 
+                      placeholder="https://discord.com/api/webhooks/..."
+                      value={discordWebhook}
+                      onChange={(e) => setDiscordWebhook(e.target.value)}
+                      className="h-14 border-none bg-muted rounded-2xl px-6 font-medium focus-visible:ring-1 focus-visible:ring-primary transition-all font-mono text-xs"
                     />
+                    <Button variant="outline" className="h-14 w-14 rounded-2xl border-border shrink-0 hover:bg-muted" onClick={handleTestDiscord}>
+                      <Zap className="h-4 w-4 text-primary" />
+                    </Button>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
-              <CardHeader className="bg-gradient-to-r from-primary/10 to-transparent">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-primary p-2 rounded-lg shadow-lg shadow-primary/20">
-                      <ExternalLink className="h-5 w-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle>Email Notifications</CardTitle>
-                      <CardDescription>Receive error alerts via email</CardDescription>
-                    </div>
+            <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-card rounded-3xl overflow-hidden opacity-60">
+              <CardHeader className="border-b border-border flex flex-row items-center gap-4 p-8">
+                <div className="w-12 h-12 bg-orange-100/50 rounded-2xl flex items-center justify-center">
+                  <Slack className="h-6 w-6 text-orange-600" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg font-bold text-foreground">Slack</CardTitle>
+                    <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest border-border text-muted-foreground">Coming Soon</Badge>
                   </div>
+                  <CardDescription className="text-xs font-medium text-muted-foreground mt-1">Connect your Slack workspace</CardDescription>
                 </div>
               </CardHeader>
-              <CardContent className="pt-6">
-                <div className="space-y-4">
-                  <div className="grid gap-2">
-                    <Label htmlFor="email-recipients">Recipient Emails</Label>
-                    <Input
-                      id="email-recipients"
-                      placeholder="dev@example.com, alerts@example.com"
-                      value={emails}
-                      onChange={(e) => setEmails(e.target.value)}
-                    />
-                    <p className="text-[11px] text-muted-foreground">
-                      Separate multiple email addresses with commas.
-                    </p>
-                  </div>
+              <CardContent className="p-8 space-y-6">
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Webhook URL</Label>
+                  <Input 
+                    placeholder="Coming soon..."
+                    disabled
+                    className="h-14 border-none bg-muted/50 rounded-2xl px-6 font-medium"
+                  />
                 </div>
               </CardContent>
             </Card>
           </div>
         </section>
 
-        <div className="md:hidden flex justify-end">
-          <Button onClick={handleSave} disabled={saving}>
-            {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-            Save All Changes
-          </Button>
+        {/* Email Section */}
+        <section className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300 delay-300 fill-mode-both">
+          <div className="flex items-center gap-4">
+            <div className="w-1.5 h-8 bg-foreground rounded-full"></div>
+            <h2 className="text-2xl font-black tracking-tight text-foreground uppercase">Email Notifications</h2>
+          </div>
+
+          <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-card rounded-3xl overflow-hidden">
+            <CardHeader className="border-b border-border p-8">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-lg font-bold text-foreground">Email Alerts</CardTitle>
+                  <CardDescription className="text-xs font-medium text-muted-foreground mt-1">Receive error reports directly in your inbox</CardDescription>
+                </div>
+                <div className="flex items-center gap-4 bg-muted p-3 rounded-2xl border border-border px-6">
+                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground cursor-pointer">Enable Emails</Label>
+                  <Switch 
+                    checked={notificationsEnabled}
+                    onCheckedChange={setNotificationsEnabled}
+                    className="data-[state=checked]:bg-primary"
+                  />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="p-8">
+              <div className="space-y-3 max-w-xl">
+                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Recipient Emails (comma separated)</Label>
+                <Input 
+                  placeholder="dev@example.com, ops@example.com"
+                  value={emails}
+                  onChange={(e) => setEmails(e.target.value)}
+                  className="h-14 border-none bg-muted rounded-2xl px-6 font-medium focus-visible:ring-1 focus-visible:ring-primary transition-all"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Documentation Link */}
+        <div className="pt-10 animate-in fade-in slide-in-from-bottom-4 duration-300 delay-500 fill-mode-both">
+          <Card className="border-none bg-primary text-primary-foreground rounded-3xl p-10 overflow-hidden relative group">
+            <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-300">
+              <ExternalLink className="w-32 h-32" />
+            </div>
+            <CardContent className="p-0 relative z-10">
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-4">Need help?</h3>
+              <p className="opacity-80 font-medium mb-8 max-w-md">
+                Check our documentation to learn how to integrate SnipLog with your favorite tools and platforms.
+              </p>
+              <Button variant="outline" className="rounded-xl border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground hover:text-primary font-bold px-8 h-12 transition-all">
+                View Documentation <ExternalLink className="ml-2 h-4 w-4" />
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
   );
 };
 
-// Simple Badge component since it might not be available
 export default Integrations;
