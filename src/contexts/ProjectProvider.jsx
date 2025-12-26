@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { ProjectContext } from "./ProjectContext";
+import { useAuth } from "./AuthContext";
 import api from "@/lib/api";
 
 export function ProjectProvider({ children }) {
+    const { isAuthenticated, loading: authLoading } = useAuth();
     const [currentProject, setCurrentProject] = useState(null);
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -10,6 +12,15 @@ export function ProjectProvider({ children }) {
     // Load projects from API
     useEffect(() => {
         const loadProjects = async () => {
+            if (authLoading) return;
+            
+            if (!isAuthenticated) {
+                setProjects([]);
+                setCurrentProject(null);
+                setLoading(false);
+                return;
+            }
+
             console.log('🔄 Loading projects from API...');
             try {
                 const response = await api.getProjects();
@@ -46,10 +57,6 @@ export function ProjectProvider({ children }) {
                 }
             } catch (error) {
                 console.error('❌ Failed to load projects:', error);
-                console.error('🔗 API URL:', import.meta.env.VITE_API_URL);
-                console.error('📝 Error details:', error.message);
-                console.error('🔍 Full error:', error);
-                // Show error but don't break the app
                 setProjects([]);
                 setCurrentProject(null);
             } finally {
@@ -58,7 +65,7 @@ export function ProjectProvider({ children }) {
         };
 
         loadProjects();
-    }, []);
+    }, [isAuthenticated, authLoading]);
 
     const switchProject = (projectId) => {
         const project = projects.find(p => (p.id || p._id) === projectId);

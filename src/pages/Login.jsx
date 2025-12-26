@@ -22,8 +22,6 @@ export default function Login() {
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
       await loginWithGoogle(credentialResponse.credential);
-      const from = location.state?.from?.pathname || '/dashboard';
-      navigate(from, { replace: true });
     } catch (err) {
       console.error('Login failed:', err);
     }
@@ -32,6 +30,17 @@ export default function Login() {
   const handleGoogleError = () => {
     console.error('Google login failed');
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <p className="font-black uppercase tracking-widest text-[10px]">Verifying Protocol...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6">

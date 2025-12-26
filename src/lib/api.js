@@ -20,10 +20,9 @@ class ApiService {
       const response = await fetch(url, config);
       
       if (response.status === 401) {
-        console.warn('Unauthorized access, redirecting to login...');
+        console.warn('Unauthorized access. Session cleared.');
         localStorage.removeItem('sniplog_token');
         localStorage.removeItem('sniplog_user');
-        window.location.href = '/login';
         throw new Error('Unauthorized');
       }
 
