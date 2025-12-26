@@ -1,22 +1,45 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, AlertCircle } from "lucide-react";
+import { ChevronDown, ChevronRight, AlertCircle, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import api from "@/lib/api";
 
-export function ErrorDetails({ error: initialError, members }) {
+export function ErrorDetails({ error: initialError, members = [], onStatusChange }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [error, setError] = useState(initialError);
+  const [updating, setUpdating] = useState(false);
   const { toast } = useToast();
 
-  const handleStatusChange = (newStatus) => {
-    setError(prev => ({ ...prev, status: newStatus }));
-    toast({ title: "Status updated successfully" });
+  const handleStatusChange = async (newStatus) => {
+    try {
+      setUpdating(true);
+      const errorId = error._id || error.id;
+      await api.updateErrorStatus(errorId, { status: newStatus });
+      setError(prev => ({ ...prev, status: newStatus }));
+      toast({ title: "Status updated successfully" });
+      if (onStatusChange) onStatusChange();
+    } catch (err) {
+      toast({ title: "Failed to update status", variant: "destructive" });
+    } finally {
+      setUpdating(false);
+    }
   };
 
-  const handleAssignChange = (userId) => {
-    setError(prev => ({ ...prev, assigned_to: userId }));
-    toast({ title: "Member assigned successfully" });
+  const handleAssignChange = async (userId) => {
+    try {
+      setUpdating(true);
+      const errorId = error._id || error.id;
+      const assignedTo = userId === "" ? null : userId;
+      await api.updateErrorStatus(errorId, { assignedTo });
+      setError(prev => ({ ...prev, assignedTo }));
+      toast({ title: assignedTo ? "Member assigned successfully" : "Unassigned" });
+      if (onStatusChange) onStatusChange();
+    } catch (err) {
+      toast({ title: "Failed to assign member", variant: "destructive" });
+    } finally {
+      setUpdating(false);
+    }
   };
 
   const getStatusColor = (status) => {
@@ -28,6 +51,16 @@ export function ErrorDetails({ error: initialError, members }) {
       default: return 'outline';
     }
   };
+
+  const getAssignedMember = () => {
+    if (!error.assignedTo) return null;
+    return members.find(m =>
+      (m._id || m.user?._id || m.id) === error.assignedTo ||
+      m.user?._id === error.assignedTo
+    );
+  };
+
+  const assignedMember = getAssignedMember();
 
   return (
     <div className="border border-border rounded-lg">
@@ -43,12 +76,12 @@ export function ErrorDetails({ error: initialError, members }) {
             <p className="font-medium text-sm truncate">{error.message}</p>
             <div className="flex items-center gap-2 flex-shrink-0">
               <Badge variant={getStatusColor(error.status)}>{error.status}</Badge>
-              <span className="text-xs text-muted-foreground">x{error.occurrence_count}</span>
+              <span className="text-xs text-muted-foreground">x{error.occurrenceCount || error.occurrence_count}</span>
               {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            {error.device} • {new Date(error.first_seen).toLocaleString()}
+            {error.device} • {new Date(error.firstSeen || error.first_seen).toLocaleString()}
           </p>
         </div>
       </div>
@@ -58,9 +91,9 @@ export function ErrorDetails({ error: initialError, members }) {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="text-xs font-medium text-muted-foreground">Status</label>
-              <Select value={error.status} onValueChange={handleStatusChange}>
+              <Select value={error.status} onValueChange={handleStatusChange} disabled={updating}>
                 <SelectTrigger className="mt-1">
-                  <SelectValue />
+                  {updating ? <Loader2 className="h-4 w-4 animate-spin" /> : <SelectValue />}
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="New">New</SelectItem>
@@ -72,17 +105,30 @@ export function ErrorDetails({ error: initialError, members }) {
             </div>
             <div>
               <label className="text-xs font-medium text-muted-foreground">Assign To</label>
-              <Select value={error.assigned_to || ""} onValueChange={handleAssignChange}>
+              <Select
+                value={error.assignedTo || ""}
+                onValueChange={handleAssignChange}
+                disabled={updating || members.length === 0}
+              >
                 <SelectTrigger className="mt-1">
-                  <SelectValue placeholder="Unassigned" />
+                  {updating ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <SelectValue placeholder="Unassigned" />
+                  )}
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="">Unassigned</SelectItem>
-                  {members.map((member) => (
-                    <SelectItem key={member.id} value={member.user_id}>
-                      {member.name || member.user_id.slice(0, 8)}
-                    </SelectItem>
-                  ))}
+                  {members.map((member) => {
+                    const user = member.user || member;
+                    const id = user._id || user.id;
+                    const name = user.name || user.email || id?.slice(0, 8);
+                    return (
+                      <SelectItem key={id} value={id}>
+                        {name}
+                      </SelectItem>
+                    );
+                  })}
                 </SelectContent>
               </Select>
             </div>
@@ -99,12 +145,16 @@ export function ErrorDetails({ error: initialError, members }) {
             </div>
             <div>
               <p className="text-xs font-medium text-muted-foreground">Session ID</p>
-              <p className="text-sm font-mono text-xs">{error.session_id}</p>
+              <p className="text-sm font-mono text-xs">{error.sessionId || error.session_id}</p>
             </div>
             {error.browser && (
               <div>
                 <p className="text-xs font-medium text-muted-foreground">Browser Info</p>
-                <p className="text-sm">{JSON.stringify(error.browser, null, 2)}</p>
+                <p className="text-sm">
+                  {typeof error.browser === 'object'
+                    ? `${error.browser.name || 'Unknown'} on ${error.browser.os || 'Unknown'}`
+                    : error.browser}
+                </p>
               </div>
             )}
             {error.metadata && (

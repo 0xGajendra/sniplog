@@ -14,6 +14,7 @@ import Settings from "./pages/Settings";
 import Login from "./pages/Login";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import AcceptInvite from "./pages/AcceptInvite";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,7 @@ function App() {
                       </DashboardLayout>
                     </ProtectedRoute>
                   } />
+                  <Route path="/invite/:token" element={<AcceptInvite />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </BrowserRouter>
