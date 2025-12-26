@@ -16,6 +16,10 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(corsMiddleware);
 app.use(bodyParser.json({ limit: '256kb' }));
+app.use((req, res, next) => {
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  next();
+});
 
 // Rate limiting
 const limiter = rateLimit({
