@@ -15,9 +15,10 @@ const corsMiddleware = cors({
     // Allow if no origin (like mobile apps or curl)
     if (!origin) return callback(null, true);
     
-    if (allowedOrigins.some(allowed => origin.startsWith('http://localhost'))) {
+    if (!origin || allowedOrigins.includes(origin) || origin.startsWith('http://localhost')) {
       callback(null, true);
     } else {
+      console.warn(`[sniplog] CORS blocked for origin: ${origin}`);
       callback(new Error('Not allowed by CORS'));
     }
   },
