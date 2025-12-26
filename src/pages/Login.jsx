@@ -34,91 +34,83 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-4">
-      {/* Decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative w-full max-w-md">
-        {/* Logo and branding */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary text-primary-foreground mb-4 shadow-lg">
-            <Bug className="w-8 h-8" />
+    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6">
+      <div className="w-full max-w-[440px] space-y-8">
+        {/* Branding */}
+        <div className="flex flex-col items-center text-center space-y-4">
+          <div className="w-16 h-16 bg-foreground rounded-2xl flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+            <Bug className="w-8 h-8 text-background" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">SnipLog</h1>
-          <p className="text-muted-foreground mt-2">
-            Crash reporting made simple
-          </p>
+          <div className="space-y-1">
+            <h1 className="text-4xl font-black tracking-tighter uppercase">SnipLog</h1>
+            <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">
+              Autonomous Crash Intelligence
+            </p>
+          </div>
         </div>
 
-        {/* Login card */}
-        <Card className="border-0 shadow-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
-          <CardHeader className="text-center pb-4">
-            <CardTitle className="text-xl">Welcome back</CardTitle>
-            <CardDescription>
-              Sign in to your account to continue
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
+        {/* Login Container */}
+        <div className="bg-card border-[3px] border-foreground p-8 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] dark:shadow-[12px_12px_0px_0px_rgba(255,255,255,0.1)]">
+          <div className="space-y-6">
+            <div className="text-center space-y-2">
+              <h2 className="text-2xl font-black uppercase tracking-tight">Identity Verification</h2>
+              <p className="text-sm text-muted-foreground font-medium">
+                Sign in to access your engineering console
+              </p>
+            </div>
+
             {error && (
-              <Alert variant="destructive">
+              <Alert variant="destructive" className="border-2 rounded-none">
                 <AlertCircle className="h-4 w-4" />
-                <AlertDescription>{error}</AlertDescription>
+                <AlertDescription className="font-bold uppercase text-[10px] tracking-wider">{error}</AlertDescription>
               </Alert>
             )}
 
-            {/* Google Sign In Button */}
-            <div className="flex justify-center">
+            <div className="flex justify-center pt-2">
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={handleGoogleError}
-                theme="outline"
+                theme="filled_black"
                 size="large"
                 shape="rectangular"
-                text="signin_with"
-                logo_alignment="left"
+                width="340px"
               />
             </div>
 
-            {/* Divider */}
-            <div className="relative">
+            <div className="relative py-4">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-200 dark:border-slate-700" />
+                <span className="w-full border-t-2 border-muted" />
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white dark:bg-slate-900 px-2 text-muted-foreground">
-                  Trusted by developers
+              <div className="relative flex justify-center text-[10px] uppercase font-black tracking-[0.2em]">
+                <span className="bg-card px-4 text-muted-foreground">
+                  Security Protocol
                 </span>
               </div>
             </div>
 
-            {/* Features */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Zap className="h-4 w-4 text-amber-500" />
-                <span>Real-time alerts</span>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col items-center p-4 border-2 border-muted gap-2 text-center">
+                <Zap className="h-5 w-5 text-foreground" />
+                <span className="text-[10px] font-bold uppercase tracking-wider">Instant Alerts</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Shield className="h-4 w-4 text-green-500" />
-                <span>Secure & private</span>
+              <div className="flex flex-col items-center p-4 border-2 border-muted gap-2 text-center">
+                <Shield className="h-5 w-5 text-foreground" />
+                <span className="text-[10px] font-bold uppercase tracking-wider">ECC Encrypted</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Footer */}
-        <p className="text-center text-sm text-muted-foreground mt-6">
-          By signing in, you agree to our{' '}
-          <a href="#" className="underline hover:text-foreground transition-colors">
-            Terms of Service
-          </a>{' '}
-          and{' '}
-          <a href="#" className="underline hover:text-foreground transition-colors">
-            Privacy Policy
-          </a>
-        </p>
+        <div className="text-center space-y-4">
+          <p className="text-[10px] font-black uppercase tracking-[0.1em] text-muted-foreground">
+            © 2025 SnipLog Operations. Restricted Access.
+          </p>
+          <div className="flex justify-center gap-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+            <a href="#" className="hover:text-foreground underline decoration-2 underline-offset-4">Privacy</a>
+            <a href="#" className="hover:text-foreground underline decoration-2 underline-offset-4">Terms</a>
+          </div>
+        </div>
       </div>
     </div>
   );
