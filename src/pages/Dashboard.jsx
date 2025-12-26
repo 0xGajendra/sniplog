@@ -113,35 +113,45 @@ const Dashboard = () => {
 
   return (
     <>
-      <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="flex items-center h-14 px-6">
-          <SidebarTrigger />
-          <h1 className="text-lg font-semibold ml-4">Dashboard</h1>
+      <header className="border-b-2 border-foreground sticky top-0 bg-background/95 backdrop-blur z-10 p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <SidebarTrigger className="border-2 border-foreground rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted" />
+            <h1 className="text-xl font-black uppercase tracking-tighter">System Overview</h1>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="border-2 border-foreground font-black uppercase tracking-widest text-[10px]">
+              Live Status: Active
+            </Badge>
+          </div>
         </div>
       </header>
 
-      <div className="p-6 space-y-6">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="p-8 space-y-8 bg-muted/30 min-h-screen">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {statsDisplay.map((stat) => (
-            <Card key={stat.title}>
+            <Card key={stat.title} className="rounded-none">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
+                <CardTitle className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
                   {stat.title}
                 </CardTitle>
-                <stat.icon className="h-4 w-4 text-muted-foreground" />
+                <stat.icon className="h-4 w-4 text-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{stat.value}</div>
+                <div className="text-3xl font-black tracking-tighter">{stat.value}</div>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Error Trends</CardTitle>
+        <Card className="rounded-none overflow-hidden">
+          <CardHeader className="border-b-2 border-foreground bg-muted/50">
+            <CardTitle className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+              <TrendingUp className="h-4 w-4" />
+              Incident Velocity
+            </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-6">
             <ErrorChart data={chartData} />
           </CardContent>
         </Card>
@@ -151,17 +161,20 @@ const Dashboard = () => {
           <TeamMembers />
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
+        <Card className="rounded-none">
+          <CardHeader className="border-b-2 border-foreground bg-muted/50">
+            <CardTitle className="text-sm font-black uppercase tracking-widest">Recent Activity Log</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-6">
             {loading ? (
-              <p className="text-sm text-muted-foreground text-center py-8">
-                Loading errors...
-              </p>
+              <div className="flex flex-col items-center justify-center py-12 gap-4">
+                <div className="w-8 h-8 border-4 border-foreground border-t-transparent rounded-full animate-spin"></div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                  Synchronizing Data...
+                </p>
+              </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {errors.length > 0 ? (
                   errors.map((error) => (
                     <ErrorItem
@@ -171,9 +184,12 @@ const Dashboard = () => {
                     />
                   ))
                 ) : (
-                  <p className="text-sm text-muted-foreground text-center py-8">
-                    No errors reported yet
-                  </p>
+                  <div className="flex flex-col items-center justify-center py-12 border-2 border-dashed border-muted">
+                    <AlertCircle className="h-8 w-8 text-muted-foreground mb-2" />
+                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                      No anomalies detected
+                    </p>
+                  </div>
                 )}
               </div>
             )}

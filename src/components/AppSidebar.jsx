@@ -43,17 +43,17 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader className="border-b border-border p-4">
+    <Sidebar collapsible="icon" className="border-r-2 border-foreground">
+      <SidebarHeader className="border-b-2 border-foreground p-4 bg-background">
         {!collapsed && <ProjectSwitcher />}
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="bg-background">
         <SidebarGroup>
-          <SidebarGroupLabel>
-            {!collapsed && "Crash Logger"}
+          <SidebarGroupLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-4 py-2">
+            {!collapsed && "Systems Console"}
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="px-2">
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
@@ -61,9 +61,12 @@ export function AppSidebar() {
                       to={item.url}
                       end
                       className={({ isActive }) =>
-                        isActive
-                          ? "bg-accent text-accent-foreground"
-                          : "hover:bg-accent/50"
+                        cn(
+                          "flex items-center gap-3 px-3 py-2 text-sm font-bold uppercase tracking-tight transition-all",
+                          isActive
+                            ? "bg-foreground text-background"
+                            : "hover:bg-muted"
+                        )
                       }
                     >
                       <item.icon className="h-4 w-4" />
@@ -78,35 +81,35 @@ export function AppSidebar() {
       </SidebarContent>
       
       {/* User Footer */}
-      <SidebarFooter className="border-t border-border p-2">
+      <SidebarFooter className="border-t-2 border-foreground p-3 bg-card">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-accent transition-colors">
-              <Avatar className="h-8 w-8">
+            <button className="flex items-center gap-3 w-full p-2 border-2 border-transparent hover:border-foreground transition-all group">
+              <Avatar className="h-8 w-8 rounded-none border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                 <AvatarImage src={user?.avatar} alt={user?.name} />
-                <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                <AvatarFallback className="bg-foreground text-background rounded-none font-bold text-xs uppercase">
                   {getInitials(user?.name)}
                 </AvatarFallback>
               </Avatar>
               {!collapsed && (
                 <div className="flex-1 text-left overflow-hidden">
-                  <p className="text-sm font-medium text-foreground truncate">{user?.name || "User"}</p>
-                  <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
+                  <p className="text-xs font-black text-foreground truncate uppercase tracking-tighter">{user?.name || "Access Denied"}</p>
+                  <p className="text-[10px] font-medium text-muted-foreground truncate uppercase">{user?.email}</p>
                 </div>
               )}
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="gap-2">
+          <DropdownMenuContent align="end" className="w-56 border-2 border-foreground rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <DropdownMenuLabel className="font-black uppercase tracking-widest text-[10px]">Security Context</DropdownMenuLabel>
+            <DropdownMenuSeparator className="bg-foreground h-[2px]" />
+            <DropdownMenuItem className="gap-2 font-bold text-xs uppercase rounded-none">
               <User className="h-4 w-4" />
               <span>{user?.email}</span>
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={logout} className="gap-2 text-destructive focus:text-destructive">
+            <DropdownMenuSeparator className="bg-foreground h-[2px]" />
+            <DropdownMenuItem onClick={logout} className="gap-2 text-destructive font-black text-xs uppercase rounded-none hover:bg-destructive hover:text-destructive-foreground">
               <LogOut className="h-4 w-4" />
-              <span>Log out</span>
+              <span>Terminate Session</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

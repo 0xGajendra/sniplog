@@ -110,55 +110,56 @@ const Integrations = () => {
 
   return (
     <div className="min-h-screen bg-background pb-10">
-      <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="flex items-center h-14 px-6 justify-between">
-          <div className="flex items-center">
-            <SidebarTrigger />
-            <h1 className="text-lg font-semibold ml-4">Integrations</h1>
+      <header className="border-b-2 border-foreground sticky top-0 bg-background/95 backdrop-blur z-10 p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <SidebarTrigger className="border-2 border-foreground rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted" />
+            <h1 className="text-xl font-black uppercase tracking-tighter">Integration Uplink</h1>
           </div>
           <Button 
             size="sm" 
             onClick={handleSave} 
             disabled={saving}
-            className="hidden md:flex"
+            className="rounded-none border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all font-black uppercase tracking-widest text-[10px]"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-            Save Changes
+            Commit Configuration
           </Button>
         </div>
       </header>
 
-      <div className="p-6 max-w-4xl mx-auto space-y-8">
+      <div className="p-8 max-w-5xl mx-auto space-y-10">
         <section>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-l-4 border-foreground pl-6">
             <div>
-              <h2 className="text-xl font-bold tracking-tight">External Alerting</h2>
-              <p className="text-muted-foreground">Receive real-time crash reports in your team's communication tools.</p>
+              <h2 className="text-2xl font-black uppercase tracking-tight">Signal Relay Protocols</h2>
+              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Configure real-time incident transmission to external nodes.</p>
             </div>
-            <div className="flex items-center gap-2">
-              <Label htmlFor="notifications-toggle" className="text-sm">Global Alerts</Label>
+            <div className="flex items-center gap-4 bg-muted px-4 py-2 border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <Label htmlFor="notifications-toggle" className="text-[10px] font-black uppercase tracking-widest">Global Broadcast</Label>
               <Switch 
                 id="notifications-toggle" 
                 checked={notificationsEnabled}
                 onCheckedChange={setNotificationsEnabled}
+                className="data-[state=checked]:bg-foreground"
               />
             </div>
           </div>
 
-          <div className="grid gap-6">
-            <Card className="border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
-              <CardHeader className="bg-gradient-to-r from-[#5865F2]/10 to-transparent">
+          <div className="grid gap-8">
+            <Card className="rounded-none border-2 border-foreground bg-card overflow-hidden">
+              <CardHeader className="border-b-2 border-foreground bg-muted/50 p-6">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-[#5865F2] p-2 rounded-lg shadow-lg shadow-[#5865F2]/20">
-                      <MessageSquare className="h-5 w-5 text-white" />
+                  <div className="flex items-center gap-4">
+                    <div className="bg-foreground p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.1)]">
+                      <MessageSquare className="h-6 w-6 text-background" />
                     </div>
                     <div>
-                      <CardTitle>Discord</CardTitle>
-                      <CardDescription>Send error reports to a Discord channel</CardDescription>
+                      <CardTitle className="text-sm font-black uppercase tracking-widest">Discord Relay</CardTitle>
+                      <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground">Standard Webhook Protocol</CardDescription>
                     </div>
                   </div>
-                  <Badge variant="outline" className="text-xs">Active</Badge>
+                  <Badge variant="outline" className="border-2 border-foreground font-black uppercase text-[10px]">Active</Badge>
                 </div>
               </CardHeader>
               <CardContent className="pt-6">

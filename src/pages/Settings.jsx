@@ -131,83 +131,93 @@ const Settings = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="flex items-center h-14 px-6">
-          <SidebarTrigger />
-          <h1 className="text-lg font-semibold ml-4">Settings</h1>
+      <header className="border-b-2 border-foreground sticky top-0 bg-background/95 backdrop-blur z-10 p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <SidebarTrigger className="border-2 border-foreground rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted" />
+            <h1 className="text-xl font-black uppercase tracking-tighter">Project Parameters</h1>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="border-2 border-foreground font-black uppercase tracking-widest text-[10px]">
+              Env: Production
+            </Badge>
+          </div>
         </div>
       </header>
 
-      <div className="p-6 max-w-2xl space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Project Settings</CardTitle>
-            <CardDescription>Configure your project preferences</CardDescription>
+      <div className="p-8 max-w-4xl space-y-10">
+        <div className="border-l-4 border-foreground pl-6 mb-10">
+          <h2 className="text-2xl font-black uppercase tracking-tight">Configuration Management</h2>
+          <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Modify core project metadata and security keys.</p>
+        </div>
+        <Card className="rounded-none">
+          <CardHeader className="border-b-2 border-foreground bg-muted/50 p-6">
+            <CardTitle className="text-sm font-black uppercase tracking-widest">Core Project Metadata</CardTitle>
+            <CardDescription className="text-[10px] font-bold uppercase">Configure identity parameters</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-6 p-8">
             <div className="space-y-2">
-              <Label htmlFor="project-name">Project Name</Label>
+              <Label htmlFor="project-name" className="text-[10px] font-black uppercase tracking-[0.2em]">Project Designation</Label>
               <Input
                 id="project-name"
                 value={projectName}
                 onChange={(e) => setProjectName(e.target.value)}
-                placeholder="My Web App"
+                placeholder="PROJ-001"
+                className="border-2 border-foreground rounded-none h-12 font-bold focus-visible:ring-0 focus-visible:translate-x-1 focus-visible:translate-y-1 transition-all"
               />
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description" className="text-[10px] font-black uppercase tracking-[0.2em]">Briefing Narrative</Label>
               <Input
                 id="description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Project description (optional)"
+                placeholder="Operational overview..."
+                className="border-2 border-foreground rounded-none h-12 font-bold focus-visible:ring-0 focus-visible:translate-x-1 focus-visible:translate-y-1 transition-all"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="api-key">API Key</Label>
+              <Label htmlFor="api-key" className="text-[10px] font-black uppercase tracking-[0.2em]">Authentication Cipher</Label>
               <div className="flex gap-2">
                 <Input
                   id="api-key"
                   value={apiKey}
                   readOnly
-                  className="font-mono text-sm"
+                  className="font-mono text-sm border-2 border-foreground rounded-none h-12 bg-muted transition-none"
                 />
                 <Button
                   variant="outline"
                   size="icon"
+                  className="h-12 w-12 border-2 border-foreground rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted"
                   onClick={handleCopyApiKey}
-                  title="Copy API key"
                 >
-                  {copied ? (
-                    <Check className="h-4 w-4" />
-                  ) : (
-                    <Copy className="h-4 w-4" />
-                  )}
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Use this key in your SDK configuration
-              </p>
             </div>
 
             <div className="pt-4">
-              <Button onClick={handleSave} disabled={saving}>
-                {saving ? 'Saving...' : 'Save Changes'}
+              <Button 
+                onClick={handleSave} 
+                disabled={saving}
+                className="rounded-none border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all font-black uppercase tracking-widest text-xs h-12 px-8"
+              >
+                {saving ? 'SYNCHRONIZING...' : 'UPDATE METADATA'}
               </Button>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Team Management</CardTitle>
-            <CardDescription>Invite and manage project members</CardDescription>
+        <Card className="rounded-none">
+          <CardHeader className="border-b-2 border-foreground bg-muted/50 p-6">
+            <CardTitle className="text-sm font-black uppercase tracking-widest">Personnel Authorization</CardTitle>
+            <CardDescription className="text-[10px] font-bold uppercase">Invite and manage security clearance</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-8 p-8">
             <div className="space-y-4">
-              <Label>Invite New Member</Label>
+              <Label className="text-[10px] font-black uppercase tracking-[0.2em]">Delegate Access</Label>
               <div className="flex gap-2">
                 <Input
                   placeholder="user@example.com"

@@ -102,68 +102,77 @@ const Reports = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="flex items-center h-14 px-6">
-          <SidebarTrigger />
-          <h1 className="text-lg font-semibold ml-4">Error Reports</h1>
+      <header className="border-b-2 border-foreground sticky top-0 bg-background/95 backdrop-blur z-10 p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <SidebarTrigger className="border-2 border-foreground rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted" />
+            <h1 className="text-xl font-black uppercase tracking-tighter">Incident Reports</h1>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="outline" className="border-2 border-foreground font-black uppercase tracking-widest text-[10px]">
+              Archive Active
+            </Badge>
+          </div>
         </div>
       </header>
 
-      <div className="p-6">
-        <div className="flex gap-3 mb-6">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <div className="p-8 space-y-6">
+        <div className="flex flex-col md:flex-row gap-4 mb-8">
+          <div className="relative flex-1 group">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-foreground transition-colors" />
             <Input
-              placeholder="Search errors..."
-              className="pl-10"
+              placeholder="Filter by message or endpoint..."
+              className="pl-10 h-12 border-2 border-foreground rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] focus-visible:ring-0 focus-visible:translate-x-1 focus-visible:translate-y-1 focus-visible:shadow-none transition-all font-bold"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-40">
+            <SelectTrigger className="w-full md:w-56 h-12 border-2 border-foreground rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-bold uppercase tracking-widest text-[10px]">
               <Filter className="h-4 w-4 mr-2" />
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="New">New</SelectItem>
-              <SelectItem value="Investigating">Investigating</SelectItem>
-              <SelectItem value="Resolved">Resolved</SelectItem>
-              <SelectItem value="Ignored">Ignored</SelectItem>
+            <SelectContent className="border-2 border-foreground rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <SelectItem value="all" className="uppercase font-bold text-[10px]">All Protocols</SelectItem>
+              <SelectItem value="New" className="uppercase font-bold text-[10px]">New Detection</SelectItem>
+              <SelectItem value="Investigating" className="uppercase font-bold text-[10px]">Active Investigation</SelectItem>
+              <SelectItem value="Resolved" className="uppercase font-bold text-[10px]">Resolved Cases</SelectItem>
+              <SelectItem value="Ignored" className="uppercase font-bold text-[10px]">Suppressed</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              All Reports
+        <Card className="rounded-none border-t-0 p-0">
+          <CardHeader className="border-2 border-foreground bg-muted/50 p-6 flex flex-row items-center justify-between space-y-0">
+            <CardTitle className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+              <AlertCircle className="h-4 w-4" />
+              Incident Log
               {pagination && (
-                <span className="text-sm font-normal text-muted-foreground ml-2">
-                  ({pagination.total} total)
-                </span>
+                <Badge variant="outline" className="border-2 border-foreground bg-background font-black ml-2">
+                  {pagination.total} ENTRIES
+                </Badge>
               )}
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-0">
             {loading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Loading errors...
+              <div className="flex flex-col items-center justify-center py-20 gap-4">
+                <div className="w-10 h-10 border-4 border-foreground border-t-transparent rounded-full animate-spin"></div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground animate-pulse">Scanning Logs...</p>
               </div>
             ) : filteredErrors.length === 0 ? (
-              <div className="text-center py-8">
-                <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground">
-                  {errors.length === 0 ? 'No errors found' : 'No matching errors'}
+              <div className="flex flex-col items-center justify-center py-20">
+                <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <p className="font-black uppercase tracking-widest text-sm text-muted-foreground">
+                  {errors.length === 0 ? 'No signal detected' : 'No matches in current subspace'}
                 </p>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="divide-y-2 divide-foreground">
                 {filteredErrors.map((error) => (
                   <div
                     key={error._id || error.id}
-                    className="flex items-center justify-between p-3 rounded-lg border border-border hover:bg-accent/50 cursor-pointer transition-colors"
+                    className="flex flex-col md:flex-row md:items-center justify-between p-6 hover:bg-muted/50 cursor-pointer transition-colors border-x-2 border-foreground group"
                   >
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">{error.message || 'Unknown Error'}</p>
