@@ -24,7 +24,7 @@ class ApiService {
         localStorage.removeItem('sniplog_token');
         localStorage.removeItem('sniplog_user');
         window.location.href = '/login';
-        return;
+        throw new Error('Unauthorized');
       }
 
       if (!response.ok) {

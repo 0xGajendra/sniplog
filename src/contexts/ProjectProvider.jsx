@@ -14,6 +14,9 @@ export function ProjectProvider({ children }) {
             try {
                 const response = await api.getProjects();
                 console.log('📦 API Response:', response);
+                
+                if (!response) return;
+
                 const fetchedProjects = response.projects || [];
                 console.log('✅ Projects loaded:', fetchedProjects.length);
                 setProjects(fetchedProjects);
