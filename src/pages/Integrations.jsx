@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { MessageSquare, Slack, ExternalLink, Save, Loader2, Check, Sun, Moon, Zap } from "lucide-react";
+import { ExternalLink, Save, Loader2, Check, Sun, Moon, Zap } from "lucide-react";
+import { FaDiscord, FaSlack, FaEnvelope } from 'react-icons/fa';
 import { useToast } from "@/hooks/use-toast";
 import { useProject } from "@/hooks/use-project";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -156,7 +157,7 @@ const Integrations = () => {
             <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-card rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-200">
               <CardHeader className="border-b border-border flex flex-row items-center gap-4 p-8">
                 <div className="w-12 h-12 bg-blue-100/50 rounded-2xl flex items-center justify-center">
-                  <MessageSquare className="h-6 w-6 text-blue-600" />
+                  <FaDiscord className="h-6 w-6 text-blue-600" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
@@ -187,7 +188,7 @@ const Integrations = () => {
             <Card className="border-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-card rounded-3xl overflow-hidden opacity-60">
               <CardHeader className="border-b border-border flex flex-row items-center gap-4 p-8">
                 <div className="w-12 h-12 bg-orange-100/50 rounded-2xl flex items-center justify-center">
-                  <Slack className="h-6 w-6 text-orange-600" />
+                  <FaSlack className="h-6 w-6 text-orange-600" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
@@ -214,7 +215,9 @@ const Integrations = () => {
         {/* Email Section */}
         <section className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300 delay-300 fill-mode-both">
           <div className="flex items-center gap-4">
-            <div className="w-1.5 h-8 bg-foreground rounded-full"></div>
+            <div className="w-8 h-8 bg-foreground/10 rounded-lg flex items-center justify-center text-foreground">
+              <FaEnvelope className="w-4 h-4" />
+            </div>
             <h2 className="text-2xl font-black tracking-tight text-foreground uppercase">Email Notifications</h2>
           </div>
 

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Zap, ArrowRight } from 'lucide-react';
+import { FcGoogle } from 'react-icons/fc';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ export default function Login() {
         { 
           theme: 'filled_black', 
           size: 'large', 
-          width: '360',
+          width: '400',
           shape: 'pill'
         }
       );
@@ -87,9 +88,17 @@ export default function Login() {
         <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[3rem] bg-card p-10">
           <CardContent className="space-y-10 p-0">
             <div className="space-y-6">
-              <div ref={googleBtnRef} className="w-full flex justify-center h-16 items-center">
-                 {/* Google Button will be rendered here */}
-                 <div className="text-muted-foreground text-sm animate-pulse">Loading Google Sign-In...</div>
+              <div className="relative w-full h-16 group">
+                {/* Custom Themed Button (Visual Layer) */}
+                <div className="absolute inset-0 w-full h-full bg-foreground text-background rounded-[1.5rem] flex items-center justify-center gap-4 shadow-xl shadow-foreground/5 transition-transform group-hover:scale-[1.02] duration-300">
+                   <div className="w-8 h-8 bg-background rounded-full flex items-center justify-center p-1.5">
+                      <FcGoogle className="w-full h-full" />
+                   </div>
+                   <span className="font-bold text-lg">Sign in with Google</span>
+                </div>
+
+                {/* Google Iframe (Interaction Layer - Invisible) */}
+                <div ref={googleBtnRef} className="absolute inset-0 z-10 opacity-0 w-full h-full overflow-hidden flex items-center justify-center" />
               </div>
 
               <div className="relative">

@@ -79,12 +79,11 @@ const Index = () => {
             {/* Sleek Mockup Preview */}
             <div className="relative w-full max-w-5xl group p-4 bg-accent/50 rounded-[2.5rem] border border-border shadow-inner transition-transform duration-300 hover:scale-[1.01]">
               <div className="relative bg-card rounded-2xl overflow-hidden shadow-2xl border border-border/50">
-                <div className="w-full aspect-video bg-muted flex items-center justify-center">
-                   <div className="text-muted-foreground flex flex-col items-center gap-4">
-                      <Terminal className="w-12 h-12 opacity-20" />
-                      <p className="text-sm font-bold tracking-widest uppercase opacity-20">Preview Environment</p>
-                   </div>
-                </div>
+                <img 
+                   src={theme === 'light' ? "/hero-light.png" : "/hero-dark.png"}
+                   alt="SnipLog Dashboard"
+                   className="w-full h-auto object-cover transition-opacity duration-500"
+                />
               </div>
             </div>
           </div>
