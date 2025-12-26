@@ -1,3 +1,5 @@
+import { toast } from "@/hooks/use-toast";
+
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 class ApiService {
@@ -14,27 +16,47 @@ class ApiService {
       ...options,
     };
 
-    console.log('API Request:', { url, method: options.method || 'GET' });
-
     try {
       const response = await fetch(url, config);
       
-      console.log('API Response:', { 
-        url, 
-        status: response.status, 
-        ok: response.ok 
-      });
-      
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({ error: 'Request failed' }));
-        throw new Error(error.error || `HTTP ${response.status}`);
+      if (response.status === 401) {
+        console.warn('Unauthorized access, redirecting to login...');
+        localStorage.removeItem('sniplog_token');
+        localStorage.removeItem('sniplog_user');
+        window.location.href = '/login';
+        return;
       }
 
-      const data = await response.json();
-      console.log('API Data received:', { url, dataKeys: Object.keys(data) });
-      return data;
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ error: 'Request failed' }));
+        const errorMessage = errorData.error || `HTTP Error ${response.status}`;
+        
+        console.error('API Error details:', {
+          url,
+          status: response.status,
+          statusText: response.statusText,
+          data: errorData
+        });
+
+        toast({
+          title: "Error",
+          description: errorMessage,
+          variant: "destructive",
+        });
+
+        throw new Error(errorMessage);
+      }
+
+      return await response.json();
     } catch (error) {
-      console.error('API request failed:', { url, error: error.message });
+      if (error.message !== 'Unauthorized access, redirecting to login...') {
+        console.error('Network or system error:', error);
+        toast({
+          title: "Connection Error",
+          description: "Failed to connect to the server. Please check your internet or try again later.",
+          variant: "destructive",
+        });
+      }
       throw error;
     }
   }

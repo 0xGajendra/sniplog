@@ -75,30 +75,22 @@ const Dashboard = () => {
     {
       title: "Total Errors",
       value: stats.total || 0,
-      change: "+12%",
       icon: AlertCircle,
-      trend: "up",
     },
     {
       title: "New",
       value: stats.byStatus?.New || 0,
-      change: "+5%",
       icon: Users,
-      trend: "up",
     },
     {
       title: "Investigating",
       value: stats.byStatus?.Investigating || 0,
-      change: "-8%",
       icon: TrendingUp,
-      trend: "down",
     },
     {
       title: "Resolved",
       value: stats.byStatus?.Resolved || 0,
-      change: "-15%",
       icon: Clock,
-      trend: "down",
     },
   ];
 
@@ -140,9 +132,6 @@ const Dashboard = () => {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stat.value}</div>
-                <p className={`text-xs ${stat.trend === 'down' ? 'text-green-600' : 'text-muted-foreground'}`}>
-                  {stat.change} from last month
-                </p>
               </CardContent>
             </Card>
           ))}

@@ -49,7 +49,6 @@ export function ProjectProvider({ children }) {
                 // Show error but don't break the app
                 setProjects([]);
                 setCurrentProject(null);
-                alert('Failed to load projects from backend. Check console for details.');
             } finally {
                 setLoading(false);
             }
