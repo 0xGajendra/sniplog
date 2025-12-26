@@ -7,7 +7,8 @@ const corsMiddleware = cors({
       'http://localhost:5173',
       'http://localhost:5174',
       'http://localhost:3001',
-      'https://sniplog-backend.onrender.com'
+      'https://sniplog-backend.onrender.com',
+      'https://sniplog-frontend.vercel.app'
     ];
     
     // Allow if no origin (like mobile apps or curl)
