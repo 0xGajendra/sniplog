@@ -27,6 +27,18 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+const safeStringify = (obj) => {
+  const cache = new Set();
+  return JSON.stringify(obj, (key, value) => {
+    if (typeof value === 'object' && value !== null) {
+      if (value.nodeType) return `[DOM Node: ${value.nodeName}]`;
+      if (cache.has(value)) return '[Circular]';
+      cache.add(value);
+    }
+    return value;
+  }, 2);
+};
+
 const Reports = () => {
   const { theme, toggleTheme } = useTheme();
   const { currentProject, loading: projectLoading } = useProject();
@@ -103,6 +115,10 @@ const Reports = () => {
   };
 
   const handleRowClick = async (error) => {
+    if (error && (error.nativeEvent || error.target)) {
+       console.warn("Invalid error object passed to handleRowClick", error);
+       return;
+    }
     setSelectedError(error); // Show immediate feedback with partial data
     try {
       const fullError = await api.getErrorById(error._id || error.id);
@@ -420,7 +436,7 @@ const Reports = () => {
                                {Object.entries(selectedError.metadata).map(([key, value]) => (
                                   <div key={key} className="flex flex-col bg-background border border-border rounded-xl p-3 shadow-sm">
                                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{key}</span>
-                                     <span className="text-sm font-mono text-foreground break-all">{typeof value === 'object' ? JSON.stringify(value) : String(value)}</span>
+                                     <span className="text-sm font-mono text-foreground break-all">{typeof value === 'object' ? safeStringify(value) : String(value)}</span>
                                   </div>
                                ))}
                             </div>
@@ -441,12 +457,12 @@ const Reports = () => {
                             Raw Payload
                           </div>
                            <Button variant="outline" size="sm" className="h-7 text-[10px] font-bold uppercase" onClick={() => {
-                             navigator.clipboard.writeText(JSON.stringify(selectedError, null, 2));
+                             navigator.clipboard.writeText(safeStringify(selectedError));
                           }}>Copy JSON</Button>
                         </div>
                         <div className="bg-muted/30 p-4 rounded-xl border border-border overflow-x-auto shadow-inner">
                           <pre className="text-[10px] font-mono text-muted-foreground whitespace-pre-wrap leading-relaxed">
-                            {JSON.stringify(selectedError, null, 2)}
+                            {safeStringify(selectedError)}
                           </pre>
                         </div>
                       </div>

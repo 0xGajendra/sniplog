@@ -1,6 +1,6 @@
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Zap, ArrowRight } from 'lucide-react';
@@ -14,6 +14,53 @@ export default function Login() {
       navigate('/dashboard');
     }
   }, [isAuthenticated, loading, navigate]);
+
+  const googleBtnRef = useRef(null);
+
+  useEffect(() => {
+    // Load Google Identity Services Script
+    const script = document.createElement('script');
+    script.src = "https://accounts.google.com/gsi/client";
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    script.onload = () => {
+      if (!window.google || !googleBtnRef.current) return;
+      
+      const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+      if (!clientId) {
+        console.warn("VITE_GOOGLE_CLIENT_ID is missing in env variables.");
+        return;
+      }
+
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: async (response) => {
+          try {
+            await loginWithGoogle(response.credential);
+          } catch (error) {
+            console.error("Google Login Failed", error);
+            window.alert("Google Login Failed: " + (error.message || "Unknown error"));
+          }
+        }
+      });
+
+      window.google.accounts.id.renderButton(
+        googleBtnRef.current,
+        { 
+          theme: 'filled_black', 
+          size: 'large', 
+          width: '360',
+          shape: 'pill'
+        }
+      );
+    };
+
+    return () => {
+      if(script.parentNode) script.parentNode.removeChild(script);
+    };
+  }, [loginWithGoogle]);
 
   if (loading) {
     return (
@@ -40,17 +87,10 @@ export default function Login() {
         <Card className="border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[3rem] bg-card p-10">
           <CardContent className="space-y-10 p-0">
             <div className="space-y-6">
-              <Button 
-                onClick={loginWithGoogle}
-                className="w-full h-16 bg-foreground text-background hover:opacity-90 rounded-[1.5rem] flex items-center justify-center gap-4 transition-all duration-300 shadow-xl shadow-foreground/5 border-none group"
-              >
-                <div className="w-7 h-7 bg-background rounded-full flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform">
-                  <svg viewBox="0 0 24 24" className="w-full h-full">
-                    <path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.91 3.22-1.92 4.28-1.2 1.2-3.07 2.48-6.19 2.48-4.84 0-8.64-3.92-8.64-8.76s3.8-8.76 8.64-8.76c2.6 0 4.52.88 5.76 2.08l2.32-2.32c-1.84-1.72-4.48-3.08-8.08-3.08-6.84 0-12.48 5.64-12.48 12.48s5.64 12.48 12.48 12.48c3.68 0 6.64-1.2 8.92-3.52 2.32-2.32 3.12-5.56 3.12-8.2 0-.6 0-1.16-.12-1.68h-11.92z"/>
-                  </svg>
-                </div>
-                <span className="font-bold text-lg">Continue with Google</span>
-              </Button>
+              <div ref={googleBtnRef} className="w-full flex justify-center h-16 items-center">
+                 {/* Google Button will be rendered here */}
+                 <div className="text-muted-foreground text-sm animate-pulse">Loading Google Sign-In...</div>
+              </div>
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
