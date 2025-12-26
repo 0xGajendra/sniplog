@@ -1,9 +1,11 @@
 const Error = require('../models/Error');
 const Project = require('../models/Project');
+const User = require('../models/User');
 const https = require('https');
 const http = require('http');
 const { decrypt } = require('../utils/encryption');
-const { sendEmailNotification } = require('../utils/email');
+const { sendEmailNotification, sendAssignmentEmail } = require('../utils/email');
+const { triggerWebhooks } = require('./webhookController');
 
 // In-memory store fallback
 const inMemoryStore = [];
@@ -27,28 +29,28 @@ function sendToDiscord(payload, customWebhookUrl) {
     const emoji = payload.metadata?.type === 'expressError' ? '🚨' : '⚠️';
     const errorType = payload.metadata?.type || 'Error';
     const timestamp = new Date(payload.ts || Date.now()).toLocaleString();
-    
+
     let message = `${emoji} **${errorType}**: ${payload.message}\n`;
     message += `📅 **Time**: ${timestamp}\n`;
     message += `🔗 **URL**: ${payload.url || 'N/A'}\n`;
-    
+
     if (payload.metadata?.method) {
       message += `📍 **Method**: ${payload.metadata.method}\n`;
     }
-    
+
     if (payload.metadata?.hostname) {
       message += `💻 **Host**: ${payload.metadata.hostname}\n`;
     }
-    
+
     if (payload.metadata?.userId) {
       message += `👤 **User**: ${payload.metadata.userId}\n`;
     }
-    
+
     if (payload.stack) {
       const stackLines = payload.stack.split('\n').slice(0, 5).join('\n');
       message += `\n\`\`\`\n${stackLines}\n\`\`\``;
     }
-    
+
     if (message.length > 1900) {
       message = message.substring(0, 1900) + '\n... (truncated)';
     }
@@ -67,7 +69,7 @@ function sendToDiscord(payload, customWebhookUrl) {
     };
 
     const req = client.request(options, (res) => {
-      res.on('data', () => {});
+      res.on('data', () => { });
       res.on('end', () => {
         if (res.statusCode >= 400) {
           console.warn(`[sniplog] Discord webhook failed with status ${res.statusCode}`);
@@ -127,22 +129,22 @@ const captureError = async (req, res) => {
       });
 
       await doc.save();
-      
+
       // Get decrypted settings
       const settings = req.project.getDecryptedSettings ? req.project.getDecryptedSettings() : req.project.settings;
-      
+
       if (settings?.notificationsEnabled) {
         // Send to Discord
         if (settings.discordWebhook) {
           sendToDiscord(payload, settings.discordWebhook);
         }
-        
+
         // Send email notifications
         if (settings.emails && settings.emails.length > 0) {
           const emoji = payload.metadata?.type === 'expressError' ? '🚨' : '⚠️';
           const errorType = payload.metadata?.type || 'Error';
           const timestamp = new Date(payload.ts || Date.now()).toLocaleString();
-          
+
           const subject = `${emoji} SnipLog Alert: ${errorType} in Project ${req.project.name}`;
           const html = `
             <h2>${emoji} New Error Captured</h2>
@@ -156,19 +158,28 @@ const captureError = async (req, res) => {
             <br>
             <p><a href="${process.env.FRONTEND_URL}/project/${req.project._id}/error/${doc._id}" style="background: #4F46E5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">View Error Details</a></p>
           `;
-          
+
           sendEmailNotification(settings.emails, subject, html);
         }
       }
-      
+
+      // Trigger webhooks for new error
+      triggerWebhooks(payload.projectKey, 'error.new', {
+        id: doc._id,
+        message: doc.message,
+        url: doc.url,
+        status: doc.status,
+        firstSeen: doc.firstSeen
+      });
+
       return res.status(201).json({ status: 'created', id: doc._id });
     }
 
     // In-memory fallback
     const existing = inMemoryStore.find(
       e => e.projectKey === payload.projectKey &&
-           e.fingerprint === payload.fingerprint &&
-           e.lastSeen >= windowAgo
+        e.fingerprint === payload.fingerprint &&
+        e.lastSeen >= windowAgo
     );
 
     if (existing) {
@@ -312,10 +323,39 @@ const updateErrorStatus = async (req, res) => {
         return res.status(404).json({ error: 'Error not found' });
       }
 
+      // Verify user has access to this project
+      const hasAccess = await verifyProjectAccess(req.user, error.projectKey);
+      if (!hasAccess) {
+        return res.status(403).json({ error: 'Unauthorized access to this error' });
+      }
+
+      const previousAssignee = error.assignedTo;
+
       if (status) error.status = status;
       if (assignedTo !== undefined) error.assignedTo = assignedTo;
 
       await error.save();
+
+      // Send email notification if assignment changed
+      if (assignedTo && assignedTo !== previousAssignee?.toString()) {
+        try {
+          const assignee = await User.findById(assignedTo);
+          const project = await Project.findOne({ apiKey: error.projectKey });
+          if (assignee && project) {
+            const assignerName = req.user.name || req.user.email;
+            sendAssignmentEmail(
+              assignee.email,
+              assignerName,
+              error.message,
+              project.name,
+              error._id
+            );
+          }
+        } catch (emailErr) {
+          console.warn('[sniplog] Failed to send assignment email:', emailErr.message);
+        }
+      }
+
       return res.json(error);
     }
 

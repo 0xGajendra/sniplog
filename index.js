@@ -9,7 +9,7 @@ const http = require('http');
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const PROJECT_API_KEY = process.env.PROJECT_API_KEY || 'dev-project-key';
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/snipjs';
 const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL || '';
@@ -73,28 +73,28 @@ function sendToDiscord(payload) {
     const emoji = payload.metadata?.type === 'expressError' ? '🚨' : '⚠️';
     const errorType = payload.metadata?.type || 'Error';
     const timestamp = new Date(payload.ts || Date.now()).toLocaleString();
-    
+
     let message = `${emoji} **${errorType}**: ${payload.message}\n`;
     message += `📅 **Time**: ${timestamp}\n`;
     message += `🔗 **URL**: ${payload.url || 'N/A'}\n`;
-    
+
     if (payload.metadata?.method) {
       message += `📍 **Method**: ${payload.metadata.method}\n`;
     }
-    
+
     if (payload.metadata?.hostname) {
       message += `💻 **Host**: ${payload.metadata.hostname}\n`;
     }
-    
+
     if (payload.metadata?.userId) {
       message += `👤 **User**: ${payload.metadata.userId}\n`;
     }
-    
+
     if (payload.stack) {
       const stackLines = payload.stack.split('\n').slice(0, 5).join('\n');
       message += `\n\`\`\`\n${stackLines}\n\`\`\``;
     }
-    
+
     // Discord 2000 char limit
     if (message.length > 1900) {
       message = message.substring(0, 1900) + '\n... (truncated)';
@@ -114,7 +114,7 @@ function sendToDiscord(payload) {
     };
 
     const req = client.request(options, (res) => {
-      res.on('data', () => {});
+      res.on('data', () => { });
       res.on('end', () => {
         if (res.statusCode >= 400) {
           console.warn(`[sniplog] Discord webhook failed with status ${res.statusCode}`);
@@ -157,10 +157,10 @@ app.post('/api/errors', async (req, res) => {
       }
       const doc = new ErrorModel({ projectKey: token, fingerprint: payload.fingerprint, message: payload.message, stack: payload.stack, url: payload.url, line: payload.line, column: payload.column, browser: payload.browser, device: payload.device, sessionId: payload.sessionId, metadata: payload.metadata });
       await doc.save();
-      
+
       // Send to Discord webhook for new errors
       sendToDiscord(payload);
-      
+
       return res.status(201).json({ status: 'created', id: doc._id });
     }
 
@@ -173,10 +173,10 @@ app.post('/api/errors', async (req, res) => {
     }
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     inMemoryStore.push({ id, projectKey: token, fingerprint: payload.fingerprint, message: payload.message, stack: payload.stack, url: payload.url, line: payload.line, column: payload.column, browser: payload.browser, device: payload.device, sessionId: payload.sessionId, metadata: payload.metadata, occurrenceCount: 1, firstSeen: new Date(), lastSeen: new Date(), status: 'New' });
-    
+
     // Send to Discord webhook for new errors
     sendToDiscord(payload);
-    
+
     return res.status(201).json({ status: 'created', id });
   } catch (err) {
     console.error('[sniplog] /api/errors error', err);

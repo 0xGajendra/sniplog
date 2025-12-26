@@ -7,11 +7,12 @@ const { connectDB } = require('./src/config/database');
 const errorRoutes = require('./src/routes/errorRoutes');
 const projectRoutes = require('./src/routes/projectRoutes');
 const authRoutes = require('./src/routes/authRoutes');
+const webhookRoutes = require('./src/routes/webhookRoutes');
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(corsMiddleware);
@@ -48,6 +49,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api', authRoutes);
 app.use('/api', errorRoutes);
 app.use('/api', projectRoutes);
+app.use('/api', webhookRoutes);
 
 // 404 handler
 app.use((req, res) => {
