@@ -6,6 +6,7 @@ import { ErrorChart } from '@/components/ErrorChart';
 import { TeamMembers } from '@/components/TeamMembers';
 import { InviteLink } from '@/components/InviteLink';
 import { ErrorItem } from '@/components/ErrorItem';
+import { Badge } from "@/components/ui/badge";
 import { useProject } from "@/hooks/use-project";
 import api from "@/lib/api";
 

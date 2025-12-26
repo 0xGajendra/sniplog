@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { MessageSquare, Slack, ExternalLink, Save, Loader2, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useProject } from "@/hooks/use-project";
+import { Badge } from "@/components/ui/badge";
 import api from "@/lib/api";
 
 const Integrations = () => {
@@ -279,19 +280,4 @@ const Integrations = () => {
 };
 
 // Simple Badge component since it might not be available
-const Badge = ({ children, variant = "default", className = "" }) => {
-  const variants = {
-    default: "bg-primary text-primary-foreground",
-    outline: "border border-border text-foreground",
-    secondary: "bg-secondary text-secondary-foreground",
-    destructive: "bg-destructive text-destructive-foreground",
-  };
-  
-  return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${variants[variant]} ${className}`}>
-      {children}
-    </span>
-  );
-};
-
 export default Integrations;

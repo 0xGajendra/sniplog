@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useProject } from "@/hooks/use-project";
 import { useToast } from "@/hooks/use-toast";
 import { Copy, Check } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import api from "@/lib/api";
 
 const Settings = () => {
