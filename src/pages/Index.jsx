@@ -2,9 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, Navigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Zap, Shield, Users, ArrowRight, CheckCircle2, Terminal, Sun, Moon } from "lucide-react";
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 const Index = () => {
   const { isAuthenticated, loading } = useAuth();
@@ -15,8 +18,34 @@ const Index = () => {
     return <Navigate to="/dashboard" replace />;
   }
 
+  const seo = {
+    title: "SnipLog | Zero Crash Blindness",
+    description: "The lightweight exception monitoring tool for teams who care about the details. Secure, private, and built for performance.",
+    url: "https://sniplog.dev", // Replace with actual URL if known, or use window.location
+    image: "/og-image.png"
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
+      <Helmet>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={seo.url} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:image" content={seo.image} />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content={seo.url} />
+        <meta property="twitter:title" content={seo.title} />
+        <meta property="twitter:description" content={seo.description} />
+        <meta property="twitter:image" content={seo.image} />
+      </Helmet>
+
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 border-b bg-background/70 backdrop-blur-xl">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
@@ -71,9 +100,11 @@ const Index = () => {
                   Get Started <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="h-14 px-10 text-lg rounded-full border-border font-bold hover:bg-accent transition-all shadow-sm">
-                Documentation
-              </Button>
+              <Link to="/docs">
+                <Button size="lg" variant="outline" className="h-14 px-10 text-lg rounded-full border-border font-bold hover:bg-accent transition-all shadow-sm">
+                  Documentation
+                </Button>
+              </Link>
             </div>
 
             {/* Sleek Mockup Preview */}
@@ -154,17 +185,35 @@ const Index = () => {
                   <div className="w-2.5 h-2.5 rounded-full bg-gray-800" />
                   <div className="w-2.5 h-2.5 rounded-full bg-gray-800" />
                 </div>
-                <pre className="font-mono text-sm md:text-md leading-[1.8] overflow-x-auto text-primary/90 selection:bg-primary selection:text-black">
+                <div className="font-mono text-sm md:text-md leading-[1.8] overflow-x-auto text-primary/90 selection:bg-primary selection:text-black">
+                  <SyntaxHighlighter 
+                    language="javascript" 
+                    style={vscDarkPlus}
+                    customStyle={{ 
+                      margin: 0, 
+                      padding: 0, 
+                      background: 'transparent',
+                      fontSize: '0.9rem',
+                      lineHeight: '1.9',
+                      fontFamily: 'monospace'
+                    }}
+                    wrapLines={true}
+                  >
 {`// 1. Install
-npm install @sniplog/node
+npm install sniplog
 
 // 2. Setup
-const SnipLog = require('@sniplog/node');
-SnipLog.init({ apiKey: '...' });
+const SnipLog = require('sniplog');
+const sniplog = new SnipLog({ 
+  projectKey: '...' 
+});
 
 // 3. Monitor
-app.use(SnipLog.errorHandler());`}
-                </pre>
+app.use(sniplog.requestMiddleware());
+// ... your routes ...
+app.use(sniplog.errorMiddleware());`}
+                  </SyntaxHighlighter>
+                </div>
               </div>
             </div>
           </div>
