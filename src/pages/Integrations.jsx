@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -263,9 +264,18 @@ const Integrations = () => {
               <p className="opacity-80 font-medium mb-8 max-w-md">
                 Check our documentation to learn how to integrate SnipLog with your favorite tools and platforms.
               </p>
-              <Button variant="outline" className="rounded-xl border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground hover:text-primary font-bold px-8 h-12 transition-all">
-                View Documentation <ExternalLink className="ml-2 h-4 w-4" />
+              <Button asChild variant="outline" className="bg-transparent rounded-xl border-primary-foreground/20 text-primary-foreground hover:text-primary hover:bg-primary-foreground font-bold px-8 h-12 transition-all">
+                <Link to="/docs">
+                  View Documentation <ExternalLink className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
+              <div className="mt-6 flex flex-col gap-2">
+                <p className="text-sm opacity-80 font-medium">Popular Articles:</p>
+                <div className="flex gap-4 text-sm font-bold underline decoration-primary-foreground/30 hover:decoration-primary-foreground underline-offset-4">
+                  <Link to="/docs#discord" className="hover:opacity-80 transition-opacity">How to setup Discord Webhooks</Link>
+                  <Link to="/docs#installation" className="hover:opacity-80 transition-opacity">Installation Guide</Link>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
