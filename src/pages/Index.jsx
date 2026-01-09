@@ -12,7 +12,7 @@ import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 const Index = () => {
   const { isAuthenticated, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
-
+  //git git
   // If already logged in, send directly to dashboard
   if (!loading && isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
