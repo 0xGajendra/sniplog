@@ -156,7 +156,7 @@ const captureError = async (req, res) => {
             ${payload.metadata?.hostname ? `<p><strong>Host:</strong> ${payload.metadata.hostname}</p>` : ''}
             ${payload.stack ? `<pre style="background: #f4f4f4; padding: 10px; border-radius: 5px;">${payload.stack.split('\n').slice(0, 10).join('\n')}</pre>` : ''}
             <br>
-            <p><a href="${process.env.FRONTEND_URL}/project/${req.project._id}/error/${doc._id}" style="background: #4F46E5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">View Error Details</a></p>
+            <p><a href="${process.env.FRONTEND_URL}/reports" style="background: #4F46E5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">View Error Reports</a></p>
           `;
 
           sendEmailNotification(settings.emails, subject, html);

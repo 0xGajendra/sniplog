@@ -1,0 +1,13 @@
+{
+  "name": "sniplog-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": "22.x || 24.x"
+  },
+  "scripts": {
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter sniplog-backend dev",
+    "build": "pnpm --filter frontend build"
+  }
+}

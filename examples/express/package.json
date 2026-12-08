@@ -1,0 +1,12 @@
+{
+  "name": "sniplog-express-example",
+  "private": true,
+  "scripts": {
+    "start": "node example-express-app.js",
+    "smoke": "node test-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sniplog": "workspace:*"
+  }
+}

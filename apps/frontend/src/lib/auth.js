@@ -1,10 +1,10 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from './config';
 
 /**
  * Exchange Google credential for JWT token
  */
 export const googleLogin = async (credential) => {
-  const response = await fetch(`${API_URL}/auth/google`, {
+  const response = await fetch(`${API_BASE_URL}/auth/google`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -24,7 +24,7 @@ export const googleLogin = async (credential) => {
  * Get current authenticated user
  */
 export const getMe = async (token) => {
-  const response = await fetch(`${API_URL}/auth/me`, {
+  const response = await fetch(`${API_BASE_URL}/auth/me`, {
     method: 'GET',
     headers: {
       'Authorization': `Bearer ${token}`,

@@ -1,15 +1,14 @@
+require('dotenv').config();
+
 const express = require('express');
 const bodyParser = require('body-parser');
 const rateLimit = require('express-rate-limit');
-const dotenv = require('dotenv');
 const corsMiddleware = require('./src/middleware/cors');
 const { connectDB } = require('./src/config/database');
 const errorRoutes = require('./src/routes/errorRoutes');
 const projectRoutes = require('./src/routes/projectRoutes');
 const authRoutes = require('./src/routes/authRoutes');
 const webhookRoutes = require('./src/routes/webhookRoutes');
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3001;

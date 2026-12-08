@@ -188,7 +188,7 @@ const app = express();
 
 // Initialize SnipLog
 const sniplog = new SnipLog({
-  endpoint: 'http://localhost:3000/api/errors',
+  endpoint: 'http://localhost:3001/api/errors',
   projectKey: 'your-project-key',
   autoCaptureExceptions: true, // Auto-capture uncaught exceptions
   timeout: 5000
@@ -208,7 +208,7 @@ app.listen(3000);`}</CodeBlock>
           <DocSection id="configuration" title="Configuration Options" icon={Book}>
             <p className="mb-4">Customize the SDK behavior with the following options:</p>
             <CodeBlock>{`const sniplog = new SnipLog({
-  endpoint: 'http://localhost:3000/api/errors',  // SnipLog backend URL
+  endpoint: 'http://localhost:3001/api/errors',  // SnipLog backend URL
   projectKey: 'your-api-key',                    // Project API key
   autoCaptureExceptions: true,                    // Auto-capture process errors (default: true)
   enabled: true,                                  // Enable/disable SDK (default: true)
@@ -291,7 +291,7 @@ app.listen(3000);`}</CodeBlock>
             <CodeBlock language="html">{`<script src="/path/to/sniplog/src/browser.js"></script>
 <script>
   SnipLog.init({
-    endpoint: 'http://localhost:3000/api/errors',
+    endpoint: 'http://localhost:3001/api/errors',
     projectKey: 'your-project-key'
   });
 </script>`}</CodeBlock>
