@@ -250,10 +250,8 @@ importers:
         specifier: ^4.18.2
         version: 4.22.3
       sniplog:
-        specifier: workspace:*
-        version: link:../../packages/sdk
-
-  packages/sdk: {}
+        specifier: 1.0.0
+        version: 1.0.0
 
 packages:
 
@@ -2875,6 +2873,10 @@ packages:
   smart-buffer@4.2.0:
     resolution: {integrity: sha512-94hK0Hh8rPqQl2xXc3HsaBoOXKV20MToPkcXvwbISWLEs+64sBq5kFgn2kJDHb1Pry9yrP0dxrCI9RRci7RXKg==}
     engines: {node: '>= 6.0.0', npm: '>= 3.0.0'}
+
+  sniplog@1.0.0:
+    resolution: {integrity: sha512-t3DgH9hLOtHyQZojG2XzVwjVadE/C0NqAqBfiJT9lqRvrhgSWpLejprT6Bf1yRXf7E1Dj/II4gzdQkQxjPvbjg==}
+    engines: {node: '>=14.0.0'}
 
   socks@2.8.11:
     resolution: {integrity: sha512-2H/uQ7+SNP0hK16RorTak0mWrFoqo4AnAVGSUl2dT07obgWdWt9grml+VDl1LklgUOPWM4Abo0u86Cvp8vFjYw==}
@@ -5612,6 +5614,8 @@ snapshots:
       semver: 7.8.6
 
   smart-buffer@4.2.0: {}
+
+  sniplog@1.0.0: {}
 
   socks@2.8.11:
     dependencies:

@@ -6,7 +6,6 @@ SnipLog collects errors and messages from Node.js and browser applications and s
 | --- | --- | --- |
 | `apps/frontend` | Dashboard and Google sign-in | Vercel at https://sniplog.gajendra.tech |
 | `apps/backend` | API, authentication, and notifications | Render at https://sniplog.onrender.com |
-| `packages/sdk` | Node.js and browser SDK | Existing `sniplog` package on npm |
 | `examples/express` | Local SDK consumer | Run locally |
 
 ## Local development
@@ -41,4 +40,10 @@ In Google Auth Platform add `https://sniplog.gajendra.tech` to the production We
 
 Google sign-in posts an ID token to `POST /api/auth/google`. The dashboard sends an application bearer token to `GET /api/auth/me` and the routes under `/api/errors`, `/api/projects`, and project webhooks. The SDK sends a project bearer key to `POST /api/errors`. Invitation links use `/invite/:token` on the frontend and `/api/invites/:token` on the API.
 
-Install the existing SDK with `npm install sniplog`. Create a project in the dashboard, then set `SNIPLOG_PROJECT_KEY` and optionally `SNIPLOG_API_URL` (default `http://localhost:3001/api/errors`) to run the workspace example with `pnpm --filter sniplog-express-example start`. See the [SDK guide](packages/sdk/README.md) for the Node and browser APIs. To verify a release locally, run `npm pack` inside `packages/sdk` and install that tarball in a clean consumer. Registry releases remain with the existing npm maintainer.
+Install the existing SDK with `npm install sniplog`. Create a project in the dashboard, then set `SNIPLOG_PROJECT_KEY` and optionally `SNIPLOG_API_URL` (default `http://localhost:3001/api/errors`) to run the workspace example with `pnpm --filter sniplog-express-example start`. The example installs the published SDK, and the SDK source is maintained in the [original SnipLog SDK repository](https://github.com/iKislay/sniplog).
+
+## Where to make changes
+
+- Commit and push frontend, backend, and deployment changes from the `0xGajendra/sniplog` checkout.
+- Commit SDK source changes from a separate checkout of `iKislay/sniplog`. Push there if you have write access, or use a fork and submit a pull request. The `sniplog` npm package is released separately by its maintainer.
+- To test an SDK change before a release, run `npm pack` in the SDK checkout and install its tarball in a disposable consumer. The monorepo example uses npm version `1.0.0`.
