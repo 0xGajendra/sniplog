@@ -5,7 +5,7 @@ SnipLog collects errors and messages from Node.js and browser applications and s
 | Directory | Purpose | Production |
 | --- | --- | --- |
 | `apps/frontend` | Dashboard and Google sign-in | Vercel at https://sniplog.gajendra.tech |
-| `apps/backend` | API, authentication, and notifications | Render at https://sniplog-backend.onrender.com |
+| `apps/backend` | API, authentication, and notifications | Render at https://sniplog.onrender.com |
 | `packages/sdk` | Node.js and browser SDK | Existing `sniplog` package on npm |
 | `examples/express` | Local SDK consumer | Run locally |
 
@@ -33,7 +33,7 @@ The existing Vercel and Render projects can both connect to `0xGajendra/sniplog`
 | Output / start | `dist` | `pnpm --filter sniplog-backend start` |
 | Health check | `/login` over HTTPS | `/api/health`, which should report `storage: "mongodb"` |
 
-On Vercel set `VITE_API_URL=https://sniplog-backend.onrender.com/api` and `VITE_GOOGLE_CLIENT_ID`. On Render set `NODE_ENV=production`, `FRONTEND_URL=https://sniplog.gajendra.tech`, and `GOOGLE_CLIENT_ID` to the same production Web client ID. Configure `MONGODB_URI` for the production database, `JWT_SECRET`, and a 32-byte `ENCRYPTION_KEY`. The backend env example also lists SMTP and Discord settings. Keep database credentials and secrets in Render. Vercel embeds the `VITE_*` values during the build.
+On Vercel set `VITE_API_URL=https://sniplog.onrender.com/api` and `VITE_GOOGLE_CLIENT_ID`. On Render set `NODE_ENV=production`, `FRONTEND_URL=https://sniplog.gajendra.tech`, and `GOOGLE_CLIENT_ID` to the same production Web client ID. Configure `MONGODB_URI` for the production database, `JWT_SECRET`, and a 32-byte `ENCRYPTION_KEY`. The backend env example also lists SMTP and Discord settings. Keep database credentials and secrets in Render. Vercel embeds the `VITE_*` values during the build.
 
 In Google Auth Platform add `https://sniplog.gajendra.tech` to the production Web client’s **Authorized JavaScript origins**. SnipLog uses a popup and JavaScript callback, so the flow needs only a client ID and no redirect URI. After deploying both apps, sign in, refresh the dashboard, sign out, and send a test SDK event. For the API, also check that the login preflight allows the production frontend origin.
 
